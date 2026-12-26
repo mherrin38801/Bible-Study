@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bible Study Tracker</title>
+  <meta name="description" content="Capture Scripture reflections, insights, and study notes." />
+
+  <!-- iOS / Home Screen Web App (PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="statusBarStyleMeta" />
+  <meta name="apple-mobile-web-app-title" content="Bible Study" />
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf7f2" id="themeColorMeta" />
+
+  <!-- Self-contained icons & manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23f2e8dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23d4c7b4%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%2231%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22%238b5a36%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%2238%22%20rx%3D%223%22%20fill%3D%22%23734829%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2244%22%20width%3D%2226%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23faf7f2%22%2F%3E%3Cpolygon%20points%3D%2238%2C48%2043%2C48%2043%2C56%2040.5%2C53.5%2038%2C56%22%20fill%3D%22%23a13d36%22%2F%3E%3Crect%20x%3D%2232.5%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%2215%22%20rx%3D%221%22%20fill%3D%22%23faf7f2%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2225.5%22%20width%3D%2212%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23faf7f2%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3csWvUUBzA8TR0El0KiiIKogf+B0LpUig6OXRwsJPQwbEgODiJk4MgdHQo6FIHBwcnpeAigv4FwlUERVoUOmhx1Ump57Uml+Qlee/zmdrqaXL59tfXd2mnvm1v/swgErmnAEGDoEHQIGgEDYIGQYOgQdAIGvptuksH8/HDO1ekp06fOd+J45hq8+YkAQs8iqCFLOwogv5fyF35skV/r22QoA86WRGnFXfT17vxoMednIjTjrvJ699o0KMnI2RhN91CI0GbyrTVRS5mQhnXQd07XrVOaEsM2m4lD/nZCE33kTfxGSdmykZd19IjrztmaLOjvO6DMJ2psvSoGnXe5MFB6G4qBW3dTNfW027wJyoTB20608UpbUJjQtumI4RJOqs8oS03aGrZYcmBJYengKSDtrtByGVH2XW0CY0lB3TVdKwndufa5X8+dnzmSLa9833sx1N1/f66oPsW8m/jYk7dgxtLUYWdpxIzxcIWtJhFLWgxi1rQiDr+oE1nTGiindKCxoQmDbNz8wNBI2pBg6AxpQWNCQ2CBkGDoEHQCBoEDYIGQYOg27OytvFjZW3jx+jbCLqXMZf5OIJG0CBoEDQIGgSNoEHQ0A3TnoL6TPLCyOhjiv4bq8sLhzzjJnSnYu7T/ydoEDQIGgSNoDlA6F0Huxzj2bZrIbK9OxSrywuHRt/3TJrQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0BS0368q8CsMqvN7OToQtZBNaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNgiZhSf3U992nb1zxEavLCya0mOOxsrYhaDGLWtBiFrWgQdAIGuKQzLbd18/vXe19HD151oQGE9oUwoQGQWPJEadbixeienHl8cVy915cfVHsBZPRezoevd0amNAtuP3wWaGoKR6zJUdPJjXFYu7rdM6yLJv6tr35s8wDPn549+ft02fOd+ZE7ly7PPFjj88c6c0FO/ap3N//cqrc398v5tevXg5DnueknUUzoYssPZgsZksOUUcVc+jpXEV0uxzPN3cHWZZll84dHo5bWmzvfFdvZFM56qBfv3o5nJ2bH/wO+2+7+zxqtzfnd/PEiWHIYPs0naNbcvT1IngeBS1qz189Qe/dQtm7teKiiLkuVbaGp1O5OLNz84NYz/He1tag7No61gGQzO2jsUzrp1eW/np/8cl6tphlw3F/luJXqcpr6K4vO2K2+GT9wPf7qGpPEwXdpZe8yaKLukpn7oeOMNyYog4WdJ92O1Kcwn2Muo4b30rfbVf3AUCdPVVacpjSdCnm2tfQoqbtbioHPfrZJGqqxFx16VrLhLZ+pisd5U0cjClNW5sKeYiDhVB9VNq2K3qgliSE6qP2CT3u4ExrQg272id0k9/BEk/MTbXQaNCWIIS+/o0H/b8lh7jT+oav6esdJOiia2lxxxlxyGsbNGjfJKYn9JBqJWhhCznKoAUu4KiDhqr8CBaCBkGDoEHQCBoEDYIGQYOgSdEvxcDkf61oeFUAAAAASUVORK5CYII=" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Bible%20Study%20Tracker%22%2C%22short_name%22%3A%22Bible%20Study%22%2C%22description%22%3A%22Capture%20Scripture%20reflections%2C%20insights%2C%20and%20study%20notes.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22background_color%22%3A%22%23faf7f2%22%2C%22theme_color%22%3A%22%23faf7f2%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3csWvUUBzA8TR0El0KiiIKogf%2BB0LpUig6OXRwsJPQwbEgODiJk4MgdHQo6FIHBwcnpeAigv4FwlUERVoUOmhx1Ump57Uml%2BQlee%2FzmdrqaXL59tfXd2mnvm1v%2FswgErmnAEGDoEHQIGgEDYIGQYOgQdAIGvptuksH8%2FHDO1ekp06fOd%2BJ45hq8%2BYkAQs8iqCFLOwogv5fyF35skV%2Fr22QoA86WRGnFXfT17vxoMednIjTjrvJ699o0KMnI2RhN91CI0GbyrTVRS5mQhnXQd07XrVOaEsM2m4lD%2FnZCE33kTfxGSdmykZd19IjrztmaLOjvO6DMJ2psvSoGnXe5MFB6G4qBW3dTNfW027wJyoTB20608UpbUJjQtumI4RJOqs8oS03aGrZYcmBJYengKSDtrtByGVH2XW0CY0lB3TVdKwndufa5X8%2BdnzmSLa9833sx1N1%2Ff66oPsW8m%2FjYk7dgxtLUYWdpxIzxcIWtJhFLWgxi1rQiDr%2BoE1nTGiindKCxoQmDbNz8wNBI2pBg6AxpQWNCQ2CBkGDoEHQCBoEDYIGQYOg27OytvFjZW3jx%2BjbCLqXMZf5OIJG0CBoEDQIGgSNoEHQ0A3TnoL6TPLCyOhjiv4bq8sLhzzjJnSnYu7T%2FydoEDQIGgSNoDlA6F0Huxzj2bZrIbK9OxSrywuHRt%2F3TJrQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0BS0368q8CsMqvN7OToQtZBNaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNgiZhSf3U992nb1zxEavLCya0mOOxsrYhaDGLWtBiFrWgQdAIGuKQzLbd18%2FvXe19HD151oQGE9oUwoQGQWPJEadbixeienHl8cVy915cfVHsBZPRezoevd0amNAtuP3wWaGoKR6zJUdPJjXFYu7rdM6yLJv6tr35s8wDPn549%2Bft02fOd%2BZE7ly7PPFjj88c6c0FO%2Fap3N%2F%2Fcqrc398v5tevXg5DnueknUUzoYssPZgsZksOUUcVc%2BjpXEV0uxzPN3cHWZZll84dHo5bWmzvfFdvZFM56qBfv3o5nJ2bH%2FwO%2B2%2B7%2Bzxqtzfnd%2FPEiWHIYPs0naNbcvT1IngeBS1qz189Qe%2FdQtm7teKiiLkuVbaGp1O5OLNz84NYz%2FHe1tag7No61gGQzO2jsUzrp1eW%2Fnp%2F8cl6tphlw3F%2FluJXqcpr6K4vO2K2%2BGT9wPf7qGpPEwXdpZe8yaKLukpn7oeOMNyYog4WdJ92O1Kcwn2Muo4b30rfbVf3AUCdPVVacpjSdCnm2tfQoqbtbioHPfrZJGqqxFx16VrLhLZ%2Bpisd5U0cjClNW5sKeYiDhVB9VNq2K3qgliSE6qP2CT3u4ExrQg272id0k9%2FBEk%2FMTbXQaNCWIIS%2B%2Fo0H%2Fb8lh7jT%2Boav6esdJOiia2lxxxlxyGsbNGjfJKYn9JBqJWhhCznKoAUu4KiDhqr8CBaCBkGDoEHQCBoEDYIGQYOgSdEvxcDkf61oeFUAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-subtle: #f3ede3;
+      --surface: #fffdf9;
+      --surface-elevated: #ffffff;
+      --text: #2c241d;
+      --text-muted: #6e6256;
+      --text-soft: #8f8274;
+      --border: #e5dccf;
+      --border-strong: #d4c7b4;
+      --accent: #8b5a36;
+      --accent-hover: #734829;
+      --accent-soft: #f2e8dc;
+      --accent-text: #fffdf9;
+      --sage: #5c7056;
+      --sage-soft: #e9efe6;
+      --danger: #a13d36;
+      --danger-hover: #86302a;
+      --danger-soft: #f8e9e7;
+      --badge-sample-bg: #efe5d5;
+      --badge-sample-text: #7a5832;
+      --shadow-sm: 0 1px 2px rgba(44, 36, 29, 0.05);
+      --shadow-md: 0 6px 18px rgba(44, 36, 29, 0.07);
+      --shadow-lg: 0 18px 40px rgba(44, 36, 29, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171411;
+      --bg-subtle: #201c18;
+      --surface: #221d19;
+      --surface-elevated: #2a241f;
+      --text: #f3ece2;
+      --text-muted: #b8aa9b;
+      --text-soft: #8f8172;
+      --border: #362f28;
+      --border-strong: #4a4036;
+      --accent: #d49c6a;
+      --accent-hover: #e0af81;
+      --accent-soft: #33271d;
+      --accent-text: #1c1611;
+      --sage: #93b088;
+      --sage-soft: #242e21;
+      --danger: #e07a72;
+      --danger-hover: #ea918a;
+      --danger-soft: #382220;
+      --badge-sample-bg: #362b1f;
+      --badge-sample-text: #e0b885;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-top: max(20px, calc(12px + env(safe-area-inset-top)));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(64px, calc(32px + env(safe-area-inset-bottom)));
+      padding-left: max(16px, env(safe-area-inset-left));
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 14px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    button:active, .btn:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: transparent;
+      padding: 0 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .btn-icon {
+      width: 38px;
+      padding: 0;
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 0.8125rem;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0 8px;
+      min-height: 32px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Dropdown Menu */
+    .menu-wrap {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 196px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      z-index: 40;
+      display: none;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+      animation: fadeIn 0.14s ease;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      border-radius: 7px;
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 0.85rem;
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 4px;
+    }
+
+    /* Summary Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .stat-content {
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-value.date-val {
+      font-size: 1.12rem;
+    }
+
+    /* Filters Card */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-soft);
+      pointer-events: none;
+      display: flex;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      min-height: 40px;
+      padding: 8px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    input.with-icon {
+      padding-left: 34px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-soft);
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--accent);
+    }
+
+    .toolbar-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-footer-left,
+    .toolbar-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      width: auto;
+      background: var(--surface);
+    }
+
+    /* Sample banner */
+    .sample-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--badge-sample-bg);
+      color: var(--badge-sample-text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .sample-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Entries List */
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .entry-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .entry-title-group {
+      min-width: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .entry-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .scripture-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--badge-sample-text);
+      background: var(--badge-sample-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .entry-topic {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .entry-notes {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.68;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .entry-notes.empty-notes {
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 auto 18px;
+      max-width: 400px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 20, 17, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.18s ease;
+    }
+
+    .modal-sm {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 12px;
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid rgba(161, 61, 54, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: max(18px, calc(10px + env(safe-area-inset-bottom)));
+      right: max(18px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: slideUp 0.18s ease;
+    }
+
+    /* Print header (hidden on screen) */
+    .print-header {
+      display: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .filters-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .filters-grid .field-search {
+        grid-column: 1 / -1;
+      }
+      .filters-grid .field-topic {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .app-shell {
+        padding-top: max(14px, calc(10px + env(safe-area-inset-top)));
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-bottom: max(56px, calc(28px + env(safe-area-inset-bottom)));
+        padding-left: max(12px, env(safe-area-inset-left));
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .stat-card {
+        padding: 12px 14px;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .entry-card {
+        padding: 15px 16px;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .btn-primary {
+        flex: 1;
+      }
+      .toast-region {
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, calc(8px + env(safe-area-inset-bottom)));
+      }
+      .toast {
+        justify-content: center;
+      }
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #111111;
+        --text-muted: #444444;
+        --text-soft: #555555;
+        --border: #d5d5d5;
+        --border-strong: #bbbbbb;
+        --accent: #333333;
+        --accent-soft: #f2f2f2;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 11pt;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .app-header,
+      .toolbar-card,
+      .sample-banner,
+      .entry-actions,
+      .modal-backdrop,
+      .toast-region,
+      .empty-state button {
+        display: none !important;
+      }
+
+      .print-header {
+        display: block;
+        border-bottom: 2px solid #222;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+      }
+
+      .print-header h1 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 20pt;
+      }
+
+      .print-header p {
+        margin: 4px 0 0;
+        color: #555;
+        font-size: 10pt;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        margin-bottom: 18px;
+      }
+
+      .stat-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        padding: 10px 12px;
+      }
+
+      .stat-icon {
+        display: none;
+      }
+
+      .entry-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+
+      .scripture-pill {
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Print Header -->
+    <div class="print-header">
+      <h1>Bible Study Journal</h1>
+      <p id="printSubtitle">Printed study log</p>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M12 6.5v6"/>
+            <path d="M9.5 9h5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Bible Study Tracker</h1>
+          <p>Capture Scripture reflections, insights, and study notes</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary" id="newEntryBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Add Study
+        </button>
+
+        <div class="menu-wrap">
+          <button type="button" class="btn-secondary" id="backupMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="backupMenu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Backup &amp; Print
+          </button>
+          <div class="dropdown-menu" id="backupMenu" role="menu">
+            <button type="button" class="dropdown-item" id="exportJsonBtn" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Export JSON Backup
+            </button>
+            <button type="button" class="dropdown-item" id="importJsonBtn" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Import JSON Backup
+            </button>
+            <button type="button" class="dropdown-item" id="exportCsvBtn" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+              Export CSV
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="printBtn" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Print-Friendly View
+            </button>
+          </div>
+          <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only" />
+        </div>
+
+        <button type="button" class="btn-secondary btn-icon" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle light or dark mode">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-grid" aria-label="Study summary statistics">
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Total Entries</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon sage" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Most Recent Study</div>
+          <div class="stat-value date-val" id="statRecent">—</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Unique Topics</div>
+          <div class="stat-value" id="statTopics">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar-card" aria-label="Search and filter studies">
+      <div class="filters-grid">
+        <div class="field field-search">
+          <label for="searchInput">Search</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="search" id="searchInput" class="with-icon" placeholder="Topic, scripture, or notes…" />
+          </div>
+        </div>
+
+        <div class="field field-topic">
+          <label for="topicFilter">Topic</label>
+          <select id="topicFilter">
+            <option value="">All topics</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dateFrom">From date</label>
+          <input type="date" id="dateFrom" />
+        </div>
+
+        <div class="field">
+          <label for="dateTo">To date</label>
+          <input type="date" id="dateTo" />
+        </div>
+      </div>
+
+      <div class="toolbar-footer">
+        <div class="toolbar-footer-left">
+          <span id="resultsCount">0 entries</span>
+          <button type="button" class="btn-ghost btn-sm" id="clearFiltersBtn" style="display:none">Clear filters</button>
+        </div>
+        <div class="toolbar-footer-right">
+          <label for="sortSelect" style="font-weight:500;">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Banner (only shown when sample entries exist) -->
+    <div class="sample-banner" id="sampleBanner" style="display:none">
+      <div class="sample-banner-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>Showing sample entries to help you get started. Edit or remove them anytime.</span>
+      </div>
+      <button type="button" class="btn-secondary btn-sm" id="removeSamplesBtn">Remove samples</button>
+    </div>
+
+    <!-- Entries List -->
+    <main id="entriesContainer" class="entries-list" aria-live="polite"></main>
+  </div>
+
+  <!-- Add / Edit Entry Modal -->
+  <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="entryModalTitle">Add Study Entry</h2>
+        <button type="button" class="btn-ghost btn-icon" id="closeEntryModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="entryForm" novalidate>
+        <div class="modal-body">
+          <div class="form-error" id="formError" role="alert"></div>
+          <input type="hidden" id="entryId" />
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="entryTopic">Topic *</label>
+              <input type="text" id="entryTopic" list="topicSuggestions" placeholder="e.g., Peace in Difficult Seasons" required />
+              <datalist id="topicSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label for="entryDate">Date *</label>
+              <input type="date" id="entryDate" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="entryScripture">Scripture *</label>
+            <input type="text" id="entryScripture" placeholder="e.g., Philippians 4:6–7; Psalm 23" required />
+            <span class="helper-text">Book, chapter, and verse references</span>
+          </div>
+
+          <div class="field">
+            <label for="entryNotes">Notes *</label>
+            <textarea id="entryNotes" placeholder="Key observations, context, questions, reflections, or prayer points…" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelEntryBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveEntryBtn">Save Study</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Delete Study Entry?</h2>
+        <button type="button" class="btn-ghost btn-icon" id="closeDeleteModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--text-muted);" id="deleteModalMessage">
+          This will permanently remove this study entry from your tracker.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Mode Modal -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="importModalTitle">Import JSON Backup</h2>
+        <button type="button" class="btn-ghost btn-icon" id="closeImportModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--text-muted);" id="importModalMessage">
+          Ready to import entries from your backup file.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelImportBtn">Cancel</button>
+        <button type="button" class="btn-secondary" id="importReplaceBtn">Replace All</button>
+        <button type="button" class="btn-primary" id="importMergeBtn">Merge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'bible_study_tracker_entries_v1';
+      const THEME_KEY = 'bible_study_tracker_theme_v1';
+      const INIT_KEY = 'bible_study_tracker_initialized_v1';
+
+      function getTodayISO() {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function addDaysISO(isoDate, deltaDays) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + deltaDays);
+        const yy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${yy}-${mm}-${dd}`;
+      }
+
+      function createSampleEntries() {
+        const today = getTodayISO();
+        return [
+          {
+            id: 'sample-1',
+            topic: 'Finding Peace in Anxiety',
+            date: today,
+            scripture: 'Philippians 4:6–7',
+            notes: 'Observation: Paul pairs prayer and petition with thanksgiving before promising peace.\n\nReflection: Instead of trying to solve every worry alone, bringing specific concerns to God shifts my focus to His faithfulness. Notice the peace is described as guarding our hearts and minds like a sentry.\n\nApplication: Pause this evening to write out three worries and pair each one with a concrete reason for gratitude.',
+            isSample: true,
+            createdAt: Date.now()
+          },
+          {
+            id: 'sample-2',
+            topic: 'The Good Shepherd',
+            date: addDaysISO(today, -3),
+            scripture: 'Psalm 23:1–6',
+            notes: 'Observation: The psalm moves from third-person description ("He leads me") to direct second-person intimacy ("You are with me") right in the valley.\n\nReflection: Goodness and mercy are not just waiting at the finish line—they actively pursue us throughout the journey.\n\nQuestion to revisit: What does resting beside "still waters" look like in a busy week?',
+            isSample: true,
+            createdAt: Date.now() - 1000
+          }
+        ];
+      }
+
+      function generateId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      // Safe localStorage wrappers
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // State
+      let entries = [];
+      let pendingDeleteId = null;
+      let pendingImportEntries = null;
+      let storageAvailable = true;
+
+      // DOM References
+      const els = {
+        newEntryBtn: document.getElementById('newEntryBtn'),
+        backupMenuBtn: document.getElementById('backupMenuBtn'),
+        backupMenu: document.getElementById('backupMenu'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        importJsonBtn: document.getElementById('importJsonBtn'),
+        importFileInput: document.getElementById('importFileInput'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        printBtn: document.getElementById('printBtn'),
+        printSubtitle: document.getElementById('printSubtitle'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSun: document.getElementById('themeIconSun'),
+        themeIconMoon: document.getElementById('themeIconMoon'),
+
+        statTotal: document.getElementById('statTotal'),
+        statRecent: document.getElementById('statRecent'),
+        statTopics: document.getElementById('statTopics'),
+
+        searchInput: document.getElementById('searchInput'),
+        topicFilter: document.getElementById('topicFilter'),
+        dateFrom: document.getElementById('dateFrom'),
+        dateTo: document.getElementById('dateTo'),
+        sortSelect: document.getElementById('sortSelect'),
+        resultsCount: document.getElementById('resultsCount'),
+        clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+
+        sampleBanner: document.getElementById('sampleBanner'),
+        removeSamplesBtn: document.getElementById('removeSamplesBtn'),
+        entriesContainer: document.getElementById('entriesContainer'),
+
+        entryModal: document.getElementById('entryModal'),
+        entryModalTitle: document.getElementById('entryModalTitle'),
+        closeEntryModalBtn: document.getElementById('closeEntryModalBtn'),
+        cancelEntryBtn: document.getElementById('cancelEntryBtn'),
+        entryForm: document.getElementById('entryForm'),
+        formError: document.getElementById('formError'),
+        entryId: document.getElementById('entryId'),
+        entryTopic: document.getElementById('entryTopic'),
+        topicSuggestions: document.getElementById('topicSuggestions'),
+        entryDate: document.getElementById('entryDate'),
+        entryScripture: document.getElementById('entryScripture'),
+        entryNotes: document.getElementById('entryNotes'),
+        saveEntryBtn: document.getElementById('saveEntryBtn'),
+
+        deleteModal: document.getElementById('deleteModal'),
+        closeDeleteModalBtn: document.getElementById('closeDeleteModalBtn'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+        deleteModalMessage: document.getElementById('deleteModalMessage'),
+
+        importModal: document.getElementById('importModal'),
+        closeImportModalBtn: document.getElementById('closeImportModalBtn'),
+        cancelImportBtn: document.getElementById('cancelImportBtn'),
+        importReplaceBtn: document.getElementById('importReplaceBtn'),
+        importMergeBtn: document.getElementById('importMergeBtn'),
+        importModalMessage: document.getElementById('importModalMessage'),
+
+        toastRegion: document.getElementById('toastRegion')
+      };
+
+      // Helpers
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '—';
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        els.toastRegion.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
+      }
+
+      function saveEntries() {
+        const ok = safeSet(STORAGE_KEY, JSON.stringify(entries));
+        if (!ok && storageAvailable) {
+          storageAvailable = false;
+          showToast('Saved for this session (browser storage unavailable).');
+        }
+      }
+
+      function loadEntries() {
+        const initialized = safeGet(INIT_KEY);
+        const raw = safeGet(STORAGE_KEY);
+        if (raw !== null) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              entries = parsed.map(normalizeEntry).filter(Boolean);
+              return;
+            }
+          } catch (err) {
+            // Fall through if corrupted
+          }
+        }
+        if (!initialized) {
+          entries = createSampleEntries();
+          safeSet(INIT_KEY, '1');
+          saveEntries();
+        } else {
+          entries = [];
+        }
+      }
+
+      function normalizeEntry(item) {
+        if (!item || typeof item !== 'object') return null;
+        const topic = String(item.topic ?? '').trim();
+        const date = String(item.date ?? '').trim();
+        const scripture = String(item.scripture ?? '').trim();
+        const notes = String(item.notes ?? '');
+        if (!topic && !scripture && !notes) return null;
+        return {
+          id: item.id ? String(item.id) : generateId(),
+          topic: topic || 'Untitled Study',
+          date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : getTodayISO(),
+          scripture: scripture || '',
+          notes,
+          isSample: Boolean(item.isSample),
+          createdAt: Number(item.createdAt) || Date.now()
+        };
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        els.themeIconSun.style.display = isDark ? 'block' : 'none';
+        els.themeIconMoon.style.display = isDark ? 'none' : 'block';
+        const themeColorMeta = document.getElementById('themeColorMeta');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isDark ? '#171411' : '#faf7f2');
+        }
+        const statusBarMeta = document.getElementById('statusBarStyleMeta');
+        if (statusBarMeta) {
+          statusBarMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+        }
+        safeSet(THEME_KEY, theme);
+      }
+
+      function initTheme() {
+        const saved = safeGet(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
+        }
+      }
+
+      // Filtering & Sorting
+      function getFilteredEntries() {
+        const q = els.searchInput.value.trim().toLowerCase();
+        const topicVal = els.topicFilter.value;
+        const from = els.dateFrom.value;
+        const to = els.dateTo.value;
+        const sort = els.sortSelect.value;
+
+        return entries
+          .filter((entry) => {
+            if (topicVal && entry.topic.toLowerCase() !== topicVal.toLowerCase()) {
+              return false;
+            }
+            if (from && entry.date < from) {
+              return false;
+            }
+            if (to && entry.date > to) {
+              return false;
+            }
+            if (q) {
+              const haystack = `${entry.topic} ${entry.scripture} ${entry.notes}`.toLowerCase();
+              if (!haystack.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => {
+            if (a.date !== b.date) {
+              return sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+            }
+            return sort === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt;
+          });
+      }
+
+      function hasActiveFilters() {
+        return Boolean(
+          els.searchInput.value.trim() ||
+          els.topicFilter.value ||
+          els.dateFrom.value ||
+          els.dateTo.value
+        );
+      }
+
+      function getUniqueTopics() {
+        const map = new Map();
+        entries.forEach((e) => {
+          const key = e.topic.trim().toLowerCase();
+          if (key && !map.has(key)) {
+            map.set(key, e.topic.trim());
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
+      }
+
+      // Render
+      function renderStats() {
+        els.statTotal.textContent = String(entries.length);
+
+        const uniqueTopics = getUniqueTopics();
+        els.statTopics.textContent = String(uniqueTopics.length);
+
+        if (entries.length === 0) {
+          els.statRecent.textContent = '—';
+        } else {
+          const latestDate = entries.reduce((max, e) => (e.date > max ? e.date : max), entries[0].date);
+          els.statRecent.textContent = formatDisplayDate(latestDate);
+        }
+
+        // Update topic filter dropdown while preserving selection
+        const currentFilter = els.topicFilter.value;
+        els.topicFilter.innerHTML = '<option value="">All topics</option>' +
+          uniqueTopics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (uniqueTopics.some((t) => t.toLowerCase() === currentFilter.toLowerCase())) {
+          const matched = uniqueTopics.find((t) => t.toLowerCase() === currentFilter.toLowerCase());
+          els.topicFilter.value = matched;
+        } else {
+          els.topicFilter.value = '';
+        }
+
+        // Update topic datalist suggestions
+        els.topicSuggestions.innerHTML = uniqueTopics
+          .map((t) => `<option value="${escapeHtml(t)}"></option>`)
+          .join('');
+
+        // Sample banner
+        const hasSamples = entries.some((e) => e.isSample);
+        els.sampleBanner.style.display = hasSamples ? 'flex' : 'none';
+
+        // Print subtitle
+        els.printSubtitle.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} • Printed ${formatDisplayDate(getTodayISO())}`;
+      }
+
+      function renderEntries() {
+        renderStats();
+        const filtered = getFilteredEntries();
+        const active = hasActiveFilters();
+
+        els.clearFiltersBtn.style.display = active ? 'inline-flex' : 'none';
+        if (entries.length === 0) {
+          els.resultsCount.textContent = '0 entries';
+        } else if (active) {
+          els.resultsCount.textContent = `Showing ${filtered.length} of ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+        } else {
+          els.resultsCount.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+        }
+
+        if (entries.length === 0) {
+          els.entriesContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                  <path d="M12 7v5M9.5 9.5h5"/>
+                </svg>
+              </div>
+              <h2>No study entries yet</h2>
+              <p>Record your first Scripture reading, topic, and reflection to start building your personal Bible study journal.</p>
+              <button type="button" class="btn-primary" data-action="empty-add">Add Your First Study</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (filtered.length === 0) {
+          els.entriesContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h2>No matching studies</h2>
+              <p>Try adjusting your search term, topic selection, or date range.</p>
+              <button type="button" class="btn-secondary" data-action="empty-clear">Clear Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        els.entriesContainer.innerHTML = filtered.map((entry) => `
+          <article class="entry-card" data-id="${escapeHtml(entry.id)}">
+            <div class="entry-header">
+              <div class="entry-title-group">
+                <div class="entry-meta">
+                  <span class="entry-date">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6"/>
+                      <line x1="8" y1="2" x2="8" y2="6"/>
+                      <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    ${escapeHtml(formatDisplayDate(entry.date))}
+                  </span>
+                  ${entry.scripture ? `
+                    <span class="scripture-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                      </svg>
+                      ${escapeHtml(entry.scripture)}
+                    </span>
+                  ` : ''}
+                  ${entry.isSample ? '<span class="sample-pill">Sample</span>' : ''}
+                </div>
+                <h2 class="entry-topic">${escapeHtml(entry.topic)}</h2>
+              </div>
+              <div class="entry-actions">
+                <button type="button" class="btn-ghost btn-sm" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit ${escapeHtml(entry.topic)}" title="Edit">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                  Edit
+                </button>
+                <button type="button" class="btn-danger-ghost btn-sm" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Delete ${escapeHtml(entry.topic)}" title="Delete">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                  Delete
+                </button>
+              </div>
+            </div>
+            <p class="entry-notes${entry.notes.trim() ? '' : ' empty-notes'}">${entry.notes.trim() ? escapeHtml(entry.notes) : 'No notes recorded.'}</p>
+          </article>
+        `).join('');
+      }
+
+      // Modals
+      function openEntryModal(entry = null) {
+        els.formError.classList.remove('visible');
+        els.formError.textContent = '';
+
+        if (entry) {
+          els.entryModalTitle.textContent = 'Edit Study Entry';
+          els.saveEntryBtn.textContent = 'Update Study';
+          els.entryId.value = entry.id;
+          els.entryTopic.value = entry.topic;
+          els.entryDate.value = entry.date;
+          els.entryScripture.value = entry.scripture;
+          els.entryNotes.value = entry.notes;
+        } else {
+          els.entryModalTitle.textContent = 'Add Study Entry';
+          els.saveEntryBtn.textContent = 'Save Study';
+          els.entryId.value = '';
+          els.entryTopic.value = '';
+          els.entryDate.value = getTodayISO();
+          els.entryScripture.value = '';
+          els.entryNotes.value = '';
+        }
+
+        els.entryModal.classList.add('open');
+        setTimeout(() => els.entryTopic.focus(), 40);
+      }
+
+      function closeEntryModal() {
+        els.entryModal.classList.remove('open');
+      }
+
+      function openDeleteModal(id) {
+        const entry = entries.find((e) => e.id === id);
+        if (!entry) return;
+        pendingDeleteId = id;
+        els.deleteModalMessage.textContent = `This will permanently remove "${entry.topic}" (${formatDisplayDate(entry.date)}) from your tracker.`;
+        els.deleteModal.classList.add('open');
+        setTimeout(() => els.confirmDeleteBtn.focus(), 40);
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        els.deleteModal.classList.remove('open');
+      }
+
+      function openImportModal(parsedEntries) {
+        pendingImportEntries = parsedEntries;
+        els.importModalMessage.textContent = `Found ${parsedEntries.length} valid ${parsedEntries.length === 1 ? 'entry' : 'entries'} in your JSON backup. Would you like to merge them with your current studies or replace everything?`;
+        els.importModal.classList.add('open');
+      }
+
+      function closeImportModal() {
+        pendingImportEntries = null;
+        els.importModal.classList.remove('open');
+        els.importFileInput.value = '';
+      }
+
+      function closeDropdown() {
+        els.backupMenu.classList.remove('open');
+        els.backupMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      // Download helper
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function csvEscape(value) {
+        const s = String(value ?? '');
+        if (/[",\n\r]/.test(s)) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      }
+
+      // Event Listeners
+      els.newEntryBtn.addEventListener('click', () => openEntryModal());
+      els.closeEntryModalBtn.addEventListener('click', closeEntryModal);
+      els.cancelEntryBtn.addEventListener('click', closeEntryModal);
+      els.entryModal.addEventListener('click', (e) => {
+        if (e.target === els.entryModal) closeEntryModal();
+      });
+
+      els.entryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = els.entryTopic.value.trim();
+        const date = els.entryDate.value.trim();
+        const scripture = els.entryScripture.value.trim();
+        const notes = els.entryNotes.value.trim();
+        const id = els.entryId.value;
+
+        const missing = [];
+        if (!topic) missing.push('Topic');
+        if (!date) missing.push('Date');
+        if (!scripture) missing.push('Scripture');
+        if (!notes) missing.push('Notes');
+
+        if (missing.length > 0) {
+          els.formError.textContent = `Please fill in: ${missing.join(', ')}.`;
+          els.formError.classList.add('visible');
+          return;
+        }
+
+        if (id) {
+          const idx = entries.findIndex((item) => item.id === id);
+          if (idx !== -1) {
+            entries[idx] = {
+              ...entries[idx],
+              topic,
+              date,
+              scripture,
+              notes,
+              isSample: false
+            };
+            saveEntries();
+            renderEntries();
+            closeEntryModal();
+            showToast('Study entry updated.');
+            return;
+          }
+        }
+
+        entries.unshift({
+          id: generateId(),
+          topic,
+          date,
+          scripture,
+          notes,
+          isSample: false,
+          createdAt: Date.now()
+        });
+        saveEntries();
+        renderEntries();
+        closeEntryModal();
+        showToast('Study entry added.');
+      });
+
+      // Delegated card & empty state actions
+      els.entriesContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'edit' && id) {
+          const entry = entries.find((item) => item.id === id);
+          if (entry) openEntryModal(entry);
+        } else if (action === 'delete' && id) {
+          openDeleteModal(id);
+        } else if (action === 'empty-add') {
+          openEntryModal();
+        } else if (action === 'empty-clear') {
+          clearAllFilters();
+        }
+      });
+
+      // Delete modal
+      els.closeDeleteModalBtn.addEventListener('click', closeDeleteModal);
+      els.cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+      els.deleteModal.addEventListener('click', (e) => {
+        if (e.target === els.deleteModal) closeDeleteModal();
+      });
+      els.confirmDeleteBtn.addEventListener('click', () => {
+        if (!pendingDeleteId) return;
+        entries = entries.filter((e) => e.id !== pendingDeleteId);
+        saveEntries();
+        renderEntries();
+        closeDeleteModal();
+        showToast('Study entry deleted.');
+      });
+
+      // Remove sample entries
+      els.removeSamplesBtn.addEventListener('click', () => {
+        entries = entries.filter((e) => !e.isSample);
+        saveEntries();
+        renderEntries();
+        showToast('Sample entries removed.');
+      });
+
+      // Filters
+      function clearAllFilters() {
+        els.searchInput.value = '';
+        els.topicFilter.value = '';
+        els.dateFrom.value = '';
+        els.dateTo.value = '';
+        renderEntries();
+      }
+
+      els.searchInput.addEventListener('input', renderEntries);
+      els.topicFilter.addEventListener('change', renderEntries);
+      els.dateFrom.addEventListener('change', renderEntries);
+      els.dateTo.addEventListener('change', renderEntries);
+      els.sortSelect.addEventListener('change', renderEntries);
+      els.clearFiltersBtn.addEventListener('click', clearAllFilters);
+
+      // Theme toggle
+      els.themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Backup menu
+      els.backupMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = els.backupMenu.classList.toggle('open');
+        els.backupMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.menu-wrap')) {
+          closeDropdown();
+        }
+      });
+
+      // Export JSON
+      els.exportJsonBtn.addEventListener('click', () => {
+        closeDropdown();
+        const payload = {
+          app: 'Bible Study Tracker',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          entries: entries.map(({ id, topic, date, scripture, notes, createdAt }) => ({
+            id,
+            topic,
+            date,
+            scripture,
+            notes,
+            createdAt
+          }))
+        };
+        triggerDownload(
+          JSON.stringify(payload, null, 2),
+          `bible-study-backup-${getTodayISO()}.json`,
+          'application/json;charset=utf-8'
+        );
+        showToast(`Exported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} to JSON.`);
+      });
+
+      // Import JSON
+      els.importJsonBtn.addEventListener('click', () => {
+        closeDropdown();
+        els.importFileInput.click();
+      });
+
+      els.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const rawList = Array.isArray(parsed)
+              ? parsed
+              : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+            if (!rawList) {
+              showToast('Could not read JSON: expected an array of study entries.');
+              els.importFileInput.value = '';
+              return;
+            }
+            const normalized = rawList.map(normalizeEntry).filter(Boolean);
+            if (normalized.length === 0) {
+              showToast('No valid study entries found in that file.');
+              els.importFileInput.value = '';
+              return;
+            }
+            openImportModal(normalized);
+          } catch (err) {
+            showToast('Invalid JSON file. Please select a valid backup.');
+            els.importFileInput.value = '';
+          }
+        };
+        reader.onerror = () => {
+          showToast('Failed to read the selected file.');
+          els.importFileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      els.closeImportModalBtn.addEventListener('click', closeImportModal);
+      els.cancelImportBtn.addEventListener('click', closeImportModal);
+      els.importModal.addEventListener('click', (e) => {
+        if (e.target === els.importModal) closeImportModal();
+      });
+
+      els.importMergeBtn.addEventListener('click', () => {
+        if (!pendingImportEntries) return;
+        const existingIds = new Set(entries.map((e) => e.id));
+        let added = 0;
+        pendingImportEntries.forEach((item) => {
+          if (!existingIds.has(item.id)) {
+            entries.push({ ...item, isSample: false });
+            existingIds.add(item.id);
+            added++;
+          }
+        });
+        saveEntries();
+        renderEntries();
+        closeImportModal();
+        showToast(`Merged ${added} new ${added === 1 ? 'entry' : 'entries'}.`);
+      });
+
+      els.importReplaceBtn.addEventListener('click', () => {
+        if (!pendingImportEntries) return;
+        entries = pendingImportEntries.map((item) => ({ ...item, isSample: false }));
+        saveEntries();
+        renderEntries();
+        closeImportModal();
+        showToast(`Imported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`);
+      });
+
+      // Export CSV
+      els.exportCsvBtn.addEventListener('click', () => {
+        closeDropdown();
+        const header = ['Date', 'Topic', 'Scripture', 'Notes'];
+        const rows = entries.map((e) => [
+          csvEscape(e.date),
+          csvEscape(e.topic),
+          csvEscape(e.scripture),
+          csvEscape(e.notes)
+        ].join(','));
+        const csv = [header.join(','), ...rows].join('\r\n');
+        triggerDownload(
+          csv,
+          `bible-study-entries-${getTodayISO()}.csv`,
+          'text/csv;charset=utf-8'
+        );
+        showToast(`Exported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} to CSV.`);
+      });
+
+      // Print
+      els.printBtn.addEventListener('click', () => {
+        closeDropdown();
+        window.print();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (els.entryModal.classList.contains('open')) closeEntryModal();
+          else if (els.deleteModal.classList.contains('open')) closeDeleteModal();
+          else if (els.importModal.classList.contains('open')) closeImportModal();
+          else closeDropdown();
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          els.searchInput.focus();
+        }
+      });
+
+      // Initialize
+      initTheme();
+      loadEntries();
+      renderEntries();
+    })();
+  </script>
+</body>
+</html>
