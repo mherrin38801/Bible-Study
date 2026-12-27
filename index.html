@@ -1,196 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Bible Study Tracker</title>
-  <meta name="description" content="Capture Scripture reflections, insights, and study notes." />
 
-  <!-- iOS / Home Screen Web App (PWA) -->
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="statusBarStyleMeta" />
-  <meta name="apple-mobile-web-app-title" content="Bible Study" />
-  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#faf7f2" id="themeColorMeta" />
+  <!-- iOS Home Screen & PWA Readiness -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="ios-status-bar-meta">
+  <meta name="apple-mobile-web-app-title" content="Bible Study">
+  <meta name="application-name" content="Bible Study">
 
-  <!-- Self-contained icons & manifest -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23f2e8dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23d4c7b4%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%2231%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22%238b5a36%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%2238%22%20rx%3D%223%22%20fill%3D%22%23734829%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2244%22%20width%3D%2226%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23faf7f2%22%2F%3E%3Cpolygon%20points%3D%2238%2C48%2043%2C48%2043%2C56%2040.5%2C53.5%2038%2C56%22%20fill%3D%22%23a13d36%22%2F%3E%3Crect%20x%3D%2232.5%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%2215%22%20rx%3D%221%22%20fill%3D%22%23faf7f2%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2225.5%22%20width%3D%2212%22%20height%3D%223%22%20rx%3D%221%22%20fill%3D%22%23faf7f2%22%2F%3E%3C%2Fsvg%3E" />
-  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3csWvUUBzA8TR0El0KiiIKogf+B0LpUig6OXRwsJPQwbEgODiJk4MgdHQo6FIHBwcnpeAigv4FwlUERVoUOmhx1Ump57Uml+Qlee/zmdrqaXL59tfXd2mnvm1v/swgErmnAEGDoEHQIGgEDYIGQYOgQdAIGvptuksH8/HDO1ekp06fOd+J45hq8+YkAQs8iqCFLOwogv5fyF35skV/r22QoA86WRGnFXfT17vxoMednIjTjrvJ699o0KMnI2RhN91CI0GbyrTVRS5mQhnXQd07XrVOaEsM2m4lD/nZCE33kTfxGSdmykZd19IjrztmaLOjvO6DMJ2psvSoGnXe5MFB6G4qBW3dTNfW027wJyoTB20608UpbUJjQtumI4RJOqs8oS03aGrZYcmBJYengKSDtrtByGVH2XW0CY0lB3TVdKwndufa5X8+dnzmSLa9833sx1N1/f66oPsW8m/jYk7dgxtLUYWdpxIzxcIWtJhFLWgxi1rQiDr+oE1nTGiindKCxoQmDbNz8wNBI2pBg6AxpQWNCQ2CBkGDoEHQCBoEDYIGQYOg27OytvFjZW3jx+jbCLqXMZf5OIJG0CBoEDQIGgSNoEHQ0A3TnoL6TPLCyOhjiv4bq8sLhzzjJnSnYu7T/ydoEDQIGgSNoDlA6F0Huxzj2bZrIbK9OxSrywuHRt/3TJrQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0BS0368q8CsMqvN7OToQtZBNaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNgiZhSf3U992nb1zxEavLCya0mOOxsrYhaDGLWtBiFrWgQdAIGuKQzLbd18/vXe19HD151oQGE9oUwoQGQWPJEadbixeienHl8cVy915cfVHsBZPRezoevd0amNAtuP3wWaGoKR6zJUdPJjXFYu7rdM6yLJv6tr35s8wDPn549+ft02fOd+ZE7ly7PPFjj88c6c0FO/ap3N//cqrc398v5tevXg5DnueknUUzoYssPZgsZksOUUcVc+jpXEV0uxzPN3cHWZZll84dHo5bWmzvfFdvZFM56qBfv3o5nJ2bH/wO+2+7+zxqtzfnd/PEiWHIYPs0naNbcvT1IngeBS1qz189Qe/dQtm7teKiiLkuVbaGp1O5OLNz84NYz/He1tag7No61gGQzO2jsUzrp1eW/np/8cl6tphlw3F/luJXqcpr6K4vO2K2+GT9wPf7qGpPEwXdpZe8yaKLukpn7oeOMNyYog4WdJ92O1Kcwn2Muo4b30rfbVf3AUCdPVVacpjSdCnm2tfQoqbtbioHPfrZJGqqxFx16VrLhLZ+pisd5U0cjClNW5sKeYiDhVB9VNq2K3qgliSE6qP2CT3u4ExrQg272id0k9/BEk/MTbXQaNCWIIS+/o0H/b8lh7jT+oav6esdJOiia2lxxxlxyGsbNGjfJKYn9JBqJWhhCznKoAUu4KiDhqr8CBaCBkGDoEHQCBoEDYIGQYOgSdEvxcDkf61oeFUAAAAASUVORK5CYII=" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Bible%20Study%20Tracker%22%2C%22short_name%22%3A%22Bible%20Study%22%2C%22description%22%3A%22Capture%20Scripture%20reflections%2C%20insights%2C%20and%20study%20notes.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22background_color%22%3A%22%23faf7f2%22%2C%22theme_color%22%3A%22%23faf7f2%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3csWvUUBzA8TR0El0KiiIKogf%2BB0LpUig6OXRwsJPQwbEgODiJk4MgdHQo6FIHBwcnpeAigv4FwlUERVoUOmhx1Ump57Uml%2BQlee%2FzmdrqaXL59tfXd2mnvm1v%2FswgErmnAEGDoEHQIGgEDYIGQYOgQdAIGvptuksH8%2FHDO1ekp06fOd%2BJ45hq8%2BYkAQs8iqCFLOwogv5fyF35skV%2Fr22QoA86WRGnFXfT17vxoMednIjTjrvJ699o0KMnI2RhN91CI0GbyrTVRS5mQhnXQd07XrVOaEsM2m4lD%2FnZCE33kTfxGSdmykZd19IjrztmaLOjvO6DMJ2psvSoGnXe5MFB6G4qBW3dTNfW027wJyoTB20608UpbUJjQtumI4RJOqs8oS03aGrZYcmBJYengKSDtrtByGVH2XW0CY0lB3TVdKwndufa5X8%2BdnzmSLa9833sx1N1%2Ff66oPsW8m%2FjYk7dgxtLUYWdpxIzxcIWtJhFLWgxi1rQiDr%2BoE1nTGiindKCxoQmDbNz8wNBI2pBg6AxpQWNCQ2CBkGDoEHQCBoEDYIGQYOg27OytvFjZW3jx%2BjbCLqXMZf5OIJG0CBoEDQIGgSNoEHQ0A3TnoL6TPLCyOhjiv4bq8sLhzzjJnSnYu7T%2FydoEDQIGgSNoDlA6F0Huxzj2bZrIbK9OxSrywuHRt%2F3TJrQIGgEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBoEjaBB0BS0368q8CsMqvN7OToQtZBNaBA0ggZBg6BB0CBoBA2CBkGDoEHQCBoEDYIGQYOgETQIGgQNgiZhSf3U992nb1zxEavLCya0mOOxsrYhaDGLWtBiFrWgQdAIGuKQzLbd18%2FvXe19HD151oQGE9oUwoQGQWPJEadbixeienHl8cVy915cfVHsBZPRezoevd0amNAtuP3wWaGoKR6zJUdPJjXFYu7rdM6yLJv6tr35s8wDPn549%2Bft02fOd%2BZE7ly7PPFjj88c6c0FO%2Fap3N%2F%2Fcqrc398v5tevXg5DnueknUUzoYssPZgsZksOUUcVc%2BjpXEV0uxzPN3cHWZZll84dHo5bWmzvfFdvZFM56qBfv3o5nJ2bH%2FwO%2B2%2B7%2Bzxqtzfnd%2FPEiWHIYPs0naNbcvT1IngeBS1qz189Qe%2FdQtm7teKiiLkuVbaGp1O5OLNz84NYz%2FHe1tag7No61gGQzO2jsUzrp1eW%2Fnp%2F8cl6tphlw3F%2FluJXqcpr6K4vO2K2%2BGT9wPf7qGpPEwXdpZe8yaKLukpn7oeOMNyYog4WdJ92O1Kcwn2Muo4b30rfbVf3AUCdPVVacpjSdCnm2tfQoqbtbioHPfrZJGqqxFx16VrLhLZ%2Bpisd5U0cjClNW5sKeYiDhVB9VNq2K3qgliSE6qP2CT3u4ExrQg272id0k9%2FBEk%2FMTbXQaNCWIIS%2B%2Fo0H%2Fb8lh7jT%2Boav6esdJOiia2lxxxlxyGsbNGjfJKYn9JBqJWhhCznKoAUu4KiDhqr8CBaCBkGDoEHQCBoEDYIGQYOgSdEvxcDkf61oeFUAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+  <!-- Dynamic Light / Dark theme-color -->
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf7f2" id="theme-color-dynamic">
+
+  <!-- Matching SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6efe2'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d8c8ad' stroke-width='2'/%3E%3Cpath d='M32 11v6M29 14h6' stroke='%238c6744' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='11' y='20' width='42' height='29' rx='4' fill='%236b4a32'/%3E%3Cpath d='M14 23l17 2v21l-17-2z' fill='%23fdfaf3' stroke='%23cbb89d' stroke-width='0.8'/%3E%3Cpath d='M50 23l-17 2v21l17-2z' fill='%23f8f3e8' stroke='%23cbb89d' stroke-width='0.8'/%3E%3Cpath d='M32 24v22' stroke='%23a98f70' stroke-width='1.5'/%3E%3Cpath d='M18 29l9 1M18 33l9 1M18 37l9 1M37 30l9-1M37 34l9-1M37 38l9-1' stroke='%23c8baa3' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M39 24h5v29l-2.5-3.5L39 53z' fill='%239e3d30'/%3E%3C/svg%3E">
+
+  <!-- Embedded Parchment-and-Book Apple Touch Icon (PNG data URI) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAIVElEQVR42u2dz2sUZxjHJ2EPiSQlGnc1EBNL9KC2UCo9qCUtBfVQWvRSaKCtUOihgdJD8T/wUKEgSi6CEFuwxFNRLEahP0Kth0IppJpDk9YfKYnZJAaTmtDL9LBmmO7ubN55f807M58ve0gmm5n3fZ7PfN/nfXdmtunff8oeQvVU8H2fKKC6aiYECDgQcCDgQMCBgAMBB0qXCp7HOgeKggM2EMMKkhhWrOqvOz8RdGk9v+9Vm4drWlt+ZPoY9wDCgHaaB8UsHGCRakSMwNGAiZ12jTFjshxY/XDUdgAg7ICiPc5Na8uz+pp7q6a5h8iiYUQMxlwbHFWtBIsEEdEVfD1whBsHFi4goiULTWtPVOG4dzfUpr2ibVqY+YN0Cqqza7fRXJiCI1ZrwkCIdxjFiptGPpTgCNohiAVA6AJFHBEVPuThEDw8WCSFiDofzYpkbNiHzq7dkGGiCuns2i1Ytwkmq65zzMQn4+fQqHYwAotJz/M6u3aRSMMW0ijOIplqoILK5Ry9ew/W/ffFmcktXbs8riMyr0qcF9YDXpug++t8SOQi9rASHKw3gsTFiIYio4gszkxGncBViTMFx4YHgAwH+RBPn56CtK5tQIabfPTGrzae1RySdYEfc3saNHTyvcoPg6e/SnE3fIW/SjvH/Yn1amNPPduYndyyHdtI2jy271qcrWce6ykLkmhwWIGM1PEhoWbP80VeIds4UO8NnuB+3H6FzTftHane2LvnQMg8hPbTrMM2prZs7+OUdck8+hZnp9T3U8hzEIdOvi+yffD0l/mMj6pzYBsZNg8hOO5P3A4VHCitCpUdtxlWNlDVeBGMJrkdR6rhiLVq5asuq2RhGSkbHRHpY8wV0v+/+fGjqc3b+qDDTW3e1vd4dmrztj7pPsZ9PoefA+PIWKfkP+ngEQwIOBBwIJ2zFUIQ6OPPLxIEnAMBBwIOZK7mYJ0j25Jf5yjABmy4OFt590g/uRPR1zfGkhlWEjGOAbCIfxZdkkJE5TaBBJwjIKO72EHiRTRdXqrE7ZJdC2lOhIzuYgdkiCsIl2XHbU6EDPIth4hlPpJfPj/xyWDVluGzQ/lMv2uhsLfOMXDktSjbePmNd+K2O3UA1Sa+Vi8eejP86/ita7XmMV1eGjjSf+nGjxZKUhc/eJNgRQs9/YefOfbYzTHtuR8/dW7g2+vpAjqtn8raBEjkpB8/dS57w1xmV0gl6PlzYrwuDVVuXx8Ozy4cvvI7/ew6hwmAAjhEaMiD+FQWAQeSqDn4UDaNslJy4ByoYUGKd+AdOAeiIEXAgSzUHJQclBxpdI5ffvgm81n+7fZNl2crXjb4eOX1Y3CQIzhi5TuWzUiQpJ7alw4cTh0cGSk6xPMtPVo1yO5d74vsFR15nK3IDUCpO++ZyiKTwwozWWayOAdiWEE64VD5qglP6vsqzMxOUyrJGbL0V2vE2QOLYM5zwDqHer5ztghmoyTNztXnOVsEoyB1wJDMnPfAgYADAQcCDoRSAQeLYMmq4PsxFipq3xzr343ykatFMPGwR71TZA9cCWYvtWm8EiwjYhGMgtS2IaX3vAcOBBwIOBBwoNTA4e6lYCyCRcvGpWBcCeY+Bwmuczh8bwKLYDESEfeduXoOKYtgFKS2DcnIeZ+WYYU73tIo7nhDDCvI3dkKDwVjYEmjc+RhEcxx5/CywYf7i2DAkdic0/QiWC7hyErJYWERLG9zWRbBEHAg4EB6C1LWOSg6cA4U1znwDXwD50AUpAg4kJXZCkUHRUf0VDZ5/frd5fCvVV8xnx+N37rmmHMkreGzQxL/lUaANsy9XCiMwuHcuKIlRg7SozX3PKTWDYBcc/scDSsO0lNFg8iu9gOHii5eHf3graPT5aXuYoebAPUf7ndz7A80XV6qRNLO4VjnQNHOYbMcHb46esIx8whr7OaYy6mq2MaZC+cVUyaeONvOMXx1tNLPSleRIBYBGR2lXos1h/WZ7PCV0RNvHw1OhWxof8tzgqe+tM5cOC8TcLUV0gTWOYavXF8qP/j0w49whRhYeF5HsccmHYlNZTuKPUGfM6DvBz8Tz7F0xCx3KsnZiv3epleJxKrgQp+Xyg9Iv4OnUCHn/aebjg4rCDjyqOOXLwMHyjIf3NRkAouRiLAkEiuVm5oUHmC8qb309MlcjGcYZ/gVkDEyEmw8PjJSnQ6Lr6dP5ja1l1S+y75Z5eHWfgJddpyN6u3HQnzYb5Kv8nBrag69OlZlFdEbs1OQlnpeqPww9+B3CEivgvQFCTU7W2ltL60uzxH3xg5h3zxWl+da20tMZV0nI72DiwY4MA/XpMU2POEv4/FLPftC4xazFvcnT9UbQwXHPsH96BlWWtuLq8tlTlk3bKPc2l60PayEzOMOfKSLjCBlQRJFVJBc0lW5qBkZla/wVy0F6dzDeubRVlxdwTySs42VcmtbUTBZ+uEo7djAlODDNTJipU/VOYIDRPEIH06REaQpLhle3Dveag9crHfIlnU+WtqKZM6o1tbjXDeP5dAJLJHopoW/JyTaVH54N/i5uGNvdNPnW9q2kkJjZDQKr2CO9Bekggdradu6tjK/tjJPIrVjIX7iyZEh7xxVbG54+AofuIgWLEQiKZ4aU3DE9a6whQBKXCAE46Y+mmiDQ7o1jDXiEj+RNJLheV7TwvSEeuvL06E2de8lnYlIexb0wFHVMhBJEAuNwdcGR20TQcQ+Fnpj3rRQs3fl5k7UNHcPWTSAhfE464ejbrsBJY2BNQKHSGeQFhk92czCASIpxeIZHPPm4QhrHlAUtNXuoFzIdveQirhvBTVwDq76RNHDCnQghhUEHAg4EHAg4EDAgYADAQfKtv4DHwHDBrWk4NsAAAAASUVORK5CYII=">
+
+  <!-- Inline Data-URI Web App Manifest -->
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json;charset=utf-8,{"name":"Bible%20Study%20Tracker","short_name":"Bible%20Study","description":"Personal%20scripture%20study%20journal%20with%20offline%20local%20storage.","start_url":".","display":"standalone","background_color":"%23faf7f2","theme_color":"%23faf7f2","icons":[{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAIVElEQVR42u2dz2sUZxjHJ2EPiSQlGnc1EBNL9KC2UCo9qCUtBfVQWvRSaKCtUOihgdJD8T/wUKEgSi6CEFuwxFNRLEahP0Kth0IppJpDk9YfKYnZJAaTmtDL9LBmmO7ubN55f807M58ve0gmm5n3fZ7PfN/nfXdmtunff8oeQvVU8H2fKKC6aiYECDgQcCDgQMCBgAMBB0qXCp7HOgeKggM2EMMKkhhWrOqvOz8RdGk9v+9Vm4drWlt+ZPoY9wDCgHaaB8UsHGCRakSMwNGAiZ12jTFjshxY/XDUdgAg7ICiPc5Na8uz+pp7q6a5h8iiYUQMxlwbHFWtBIsEEdEVfD1whBsHFi4goiULTWtPVOG4dzfUpr2ibVqY+YN0Cqqza7fRXJiCI1ZrwkCIdxjFiptGPpTgCNohiAVA6AJFHBEVPuThEDw8WCSFiDofzYpkbNiHzq7dkGGiCuns2i1Ytwkmq65zzMQn4+fQqHYwAotJz/M6u3aRSMMW0ijOIplqoILK5Ry9ew/W/ffFmcktXbs8riMyr0qcF9YDXpug++t8SOQi9rASHKw3gsTFiIYio4gszkxGncBViTMFx4YHgAwH+RBPn56CtK5tQIabfPTGrzae1RySdYEfc3saNHTyvcoPg6e/SnE3fIW/SjvH/Yn1amNPPduYndyyHdtI2jy271qcrWce6ykLkmhwWIGM1PEhoWbP80VeIds4UO8NnuB+3H6FzTftHane2LvnQMg8hPbTrMM2prZs7+OUdck8+hZnp9T3U8hzEIdOvi+yffD0l/mMj6pzYBsZNg8hOO5P3A4VHCitCpUdtxlWNlDVeBGMJrkdR6rhiLVq5asuq2RhGSkbHRHpY8wV0v+/+fGjqc3b+qDDTW3e1vd4dmrztj7pPsZ9PoefA+PIWKfkP+ngEQwIOBBwIJ2zFUIQ6OPPLxIEnAMBBwIOZK7mYJ0j25Jf5yjABmy4OFt590g/uRPR1zfGkhlWEjGOAbCIfxZdkkJE5TaBBJwjIKO72EHiRTRdXqrE7ZJdC2lOhIzuYgdkiCsIl2XHbU6EDPIth4hlPpJfPj/xyWDVluGzQ/lMv2uhsLfOMXDktSjbePmNd+K2O3UA1Sa+Vi8eejP86/ita7XmMV1eGjjSf+nGjxZKUhc/eJNgRQs9/YefOfbYzTHtuR8/dW7g2+vpAjqtn8raBEjkpB8/dS57w1xmV0gl6PlzYrwuDVVuXx8Ozy4cvvI7/ew6hwmAAjhEaMiD+FQWAQeSqDn4UDaNslJy4ByoYUGKd+AdOAeiIEXAgSzUHJQclBxpdI5ffvgm81n+7fZNl2crXjb4eOX1Y3CQIzhi5TuWzUiQpJ7alw4cTh0cGSk6xPMtPVo1yO5d74vsFR15nK3IDUCpO++ZyiKTwwozWWayOAdiWEE64VD5qglP6vsqzMxOUyrJGbL0V2vE2QOLYM5zwDqHer5ztghmoyTNztXnOVsEoyB1wJDMnPfAgYADAQcCDoRSAQeLYMmq4PsxFipq3xzr343ykatFMPGwR71TZA9cCWYvtWm8EiwjYhGMgtS2IaX3vAcOBBwIOBBwoNTA4e6lYCyCRcvGpWBcCeY+Bwmuczh8bwKLYDESEfeduXoOKYtgFKS2DcnIeZ+WYYU73tIo7nhDDCvI3dkKDwVjYEmjc+RhEcxx5/CywYf7i2DAkdic0/QiWC7hyErJYWERLG9zWRbBEHAg4EB6C1LWOSg6cA4U1znwDXwD50AUpAg4kJXZCkUHRUf0VDZ5/frd5fCvVV8xnx+N37rmmHMkreGzQxL/lUaANsy9XCiMwuHcuKIlRg7SozX3PKTWDYBcc/scDSsO0lNFg8iu9gOHii5eHf3graPT5aXuYoebAPUf7ndz7A80XV6qRNLO4VjnQNHOYbMcHb46esIx8whr7OaYy6mq2MaZC+cVUyaeONvOMXx1tNLPSleRIBYBGR2lXos1h/WZ7PCV0RNvHw1OhWxof8tzgqe+tM5cOC8TcLUV0gTWOYavXF8qP/j0w49whRhYeF5HsccmHYlNZTuKPUGfM6DvBz8Tz7F0xCx3KsnZiv3epleJxKrgQp+Xyg9Iv4OnUCHn/aebjg4rCDjyqOOXLwMHyjIf3NRkAouRiLAkEiuVm5oUHmC8qb309MlcjGcYZ/gVkDEyEmw8PjJSnQ6Lr6dP5ja1l1S+y75Z5eHWfgJddpyN6u3HQnzYb5Kv8nBrag69OlZlFdEbs1OQlnpeqPww9+B3CEivgvQFCTU7W2ltL60uzxH3xg5h3zxWl+da20tMZV0nI72DiwY4MA/XpMU2POEv4/FLPftC4xazFvcnT9UbQwXHPsH96BlWWtuLq8tlTlk3bKPc2l60PayEzOMOfKSLjCBlQRJFVJBc0lW5qBkZla/wVy0F6dzDeubRVlxdwTySs42VcmtbUTBZ+uEo7djAlODDNTJipU/VOYIDRPEIH06REaQpLhle3Dveag9crHfIlnU+WtqKZM6o1tbjXDeP5dAJLJHopoW/JyTaVH54N/i5uGNvdNPnW9q2kkJjZDQKr2CO9Bekggdradu6tjK/tjJPIrVjIX7iyZEh7xxVbG54+AofuIgWLEQiKZ4aU3DE9a6whQBKXCAE46Y+mmiDQ7o1jDXiEj+RNJLheV7TwvSEeuvL06E2de8lnYlIexb0wFHVMhBJEAuNwdcGR20TQcQ+Fnpj3rRQs3fl5k7UNHcPWTSAhfE464ejbrsBJY2BNQKHSGeQFhk92czCASIpxeIZHPPm4QhrHlAUtNXuoFzIdveQirhvBTVwDq76RNHDCnQghhUEHAg4EHAg4EDAgYADAQfKtv4DHwHDBrWk4NsAAAAASUVORK5CYII=","sizes":"180x180","type":"image/png","purpose":"any%20maskable"},{"src":"data:image/svg+xml,%253Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%253E%253Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2523f6efe2%27/%253E%253Crect%20x=%274%27%20y=%274%27%20width=%2756%27%20height=%2756%27%20rx=%2711%27%20fill=%27none%27%20stroke=%27%2523d8c8ad%27%20stroke-width=%272%27/%253E%253Cpath%20d=%27M32%2011v6M29%2014h6%27%20stroke=%27%25238c6744%27%20stroke-width=%272%27%20stroke-linecap=%27round%27/%253E%253Crect%20x=%2711%27%20y=%2720%27%20width=%2742%27%20height=%2729%27%20rx=%274%27%20fill=%27%25236b4a32%27/%253E%253Cpath%20d=%27M14%2023l17%202v21l-17-2z%27%20fill=%27%2523fdfaf3%27%20stroke=%27%2523cbb89d%27%20stroke-width=%270.8%27/%253E%253Cpath%20d=%27M50%2023l-17%202v21l17-2z%27%20fill=%27%2523f8f3e8%27%20stroke=%27%2523cbb89d%27%20stroke-width=%270.8%27/%253E%253Cpath%20d=%27M32%2024v22%27%20stroke=%27%2523a98f70%27%20stroke-width=%271.5%27/%253E%253Cpath%20d=%27M18%2029l9%201M18%2033l9%201M18%2037l9%201M37%2030l9-1M37%2034l9-1M37%2038l9-1%27%20stroke=%27%2523c8baa3%27%20stroke-width=%271.2%27%20stroke-linecap=%27round%27/%253E%253Cpath%20d=%27M39%2024h5v29l-2.5-3.5L39%2053z%27%20fill=%27%25239e3d30%27/%253E%253C/svg%253E","sizes":"any","type":"image/svg+xml"}]}">
+
   <style>
     :root {
       --bg: #faf7f2;
-      --bg-subtle: #f3ede3;
+      --bg-accent: #f3ede2;
       --surface: #fffdf9;
-      --surface-elevated: #ffffff;
-      --text: #2c241d;
-      --text-muted: #6e6256;
-      --text-soft: #8f8274;
-      --border: #e5dccf;
-      --border-strong: #d4c7b4;
-      --accent: #8b5a36;
-      --accent-hover: #734829;
-      --accent-soft: #f2e8dc;
-      --accent-text: #fffdf9;
-      --sage: #5c7056;
-      --sage-soft: #e9efe6;
-      --danger: #a13d36;
-      --danger-hover: #86302a;
-      --danger-soft: #f8e9e7;
-      --badge-sample-bg: #efe5d5;
-      --badge-sample-text: #7a5832;
+      --surface-alt: #f5efe4;
+      --border: #e3d7c3;
+      --border-strong: #cfc0a7;
+      --ink: #2c241d;
+      --ink-secondary: #584a3d;
+      --muted: #7b6c5c;
+      --accent: #7d4a2b;
+      --accent-hover: #64391f;
+      --accent-soft: #f0e4d4;
+      --bookmark: #9a3b2e;
+      --bookmark-soft: #f7e6e3;
+      --sample-bg: #f3e8d2;
+      --sample-ink: #6e4e1f;
+      --sample-border: #ddc89f;
+      --danger: #a33228;
+      --danger-soft: #fae8e6;
+      --success: #2f6b47;
+      --success-soft: #e6f2ea;
       --shadow-sm: 0 1px 2px rgba(44, 36, 29, 0.05);
-      --shadow-md: 0 6px 18px rgba(44, 36, 29, 0.07);
-      --shadow-lg: 0 18px 40px rgba(44, 36, 29, 0.14);
+      --shadow-md: 0 6px 20px rgba(44, 36, 29, 0.07);
+      --shadow-lg: 0 16px 40px rgba(44, 36, 29, 0.14);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    [data-theme="dark"] {
+    html[data-theme="dark"] {
       --bg: #171411;
-      --bg-subtle: #201c18;
-      --surface: #221d19;
-      --surface-elevated: #2a241f;
-      --text: #f3ece2;
-      --text-muted: #b8aa9b;
-      --text-soft: #8f8172;
-      --border: #362f28;
-      --border-strong: #4a4036;
-      --accent: #d49c6a;
-      --accent-hover: #e0af81;
+      --bg-accent: #1d1915;
+      --surface: #221e1a;
+      --surface-alt: #2b2520;
+      --border: #3a3128;
+      --border-strong: #514437;
+      --ink: #f1e9dc;
+      --ink-secondary: #cfc2af;
+      --muted: #a49480;
+      --accent: #d49a6a;
+      --accent-hover: #e2ad80;
       --accent-soft: #33271d;
-      --accent-text: #1c1611;
-      --sage: #93b088;
-      --sage-soft: #242e21;
-      --danger: #e07a72;
-      --danger-hover: #ea918a;
-      --danger-soft: #382220;
-      --badge-sample-bg: #362b1f;
-      --badge-sample-text: #e0b885;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32);
-      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+      --bookmark: #d87a6c;
+      --bookmark-soft: #38221e;
+      --sample-bg: #362c1c;
+      --sample-ink: #e4c283;
+      --sample-border: #5a492c;
+      --danger: #e27268;
+      --danger-soft: #3a201e;
+      --success: #79c496;
+      --success-soft: #1d3226;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.34);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
+      -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
+      min-height: 100dvh;
       font-family: var(--font-sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at top left, rgba(168, 134, 92, 0.08), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(154, 59, 46, 0.05), transparent 50%);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+      line-height: 1.5;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .app-shell {
-      max-width: 980px;
-      margin: 0 auto;
-      padding-top: max(20px, calc(12px + env(safe-area-inset-top)));
-      padding-right: max(16px, env(safe-area-inset-right));
-      padding-bottom: max(64px, calc(32px + env(safe-area-inset-bottom)));
-      padding-left: max(16px, env(safe-area-inset-left));
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
     }
 
-    /* Header */
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Header */
     .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
+      gap: 12px;
+      min-height: 62px;
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
-    .brand h1 {
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-text h1 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.15;
     }
 
-    .brand p {
+    .brand-text p {
       margin: 2px 0 0;
-      font-size: 0.875rem;
-      color: var(--text-muted);
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     /* Buttons */
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      cursor: pointer;
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       min-height: 38px;
-      padding: 0 14px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
       white-space: nowrap;
-      text-decoration: none;
     }
 
-    button:active, .btn:active {
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--muted);
+    }
+
+    .btn:active {
       transform: translateY(1px);
     }
 
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: var(--accent-text);
       border-color: var(--accent);
+      color: #fffdf9;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #171411;
+      font-weight: 600;
     }
 
     .btn-primary:hover {
@@ -198,33 +247,37 @@
       border-color: var(--accent-hover);
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-subtle);
-      border-color: var(--accent);
-    }
-
     .btn-ghost {
       background: transparent;
-      color: var(--text-muted);
       border-color: transparent;
-      padding: 0 10px;
+      color: var(--ink-secondary);
     }
 
     .btn-ghost:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
+      background: var(--surface-alt);
+      border-color: var(--border);
     }
 
-    .btn-icon {
-      width: 38px;
-      padding: 0;
+    .btn-danger {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+      background: var(--surface);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger-solid:hover {
+      opacity: 0.92;
+      background: var(--danger);
     }
 
     .btn-sm {
@@ -233,81 +286,30 @@
       font-size: 0.8125rem;
     }
 
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
+    .btn-icon {
+      width: 38px;
+      padding: 0;
     }
 
-    .btn-danger:hover {
-      background: var(--danger-hover);
-      border-color: var(--danger-hover);
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
-    .btn-danger-ghost {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 0 8px;
-      min-height: 32px;
-    }
-
-    .btn-danger-ghost:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    /* Dropdown Menu */
-    .menu-wrap {
-      position: relative;
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      min-width: 196px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      padding: 6px;
-      z-index: 40;
-      display: none;
-    }
-
-    .dropdown-menu.open {
-      display: block;
-      animation: fadeIn 0.14s ease;
-    }
-
-    .dropdown-item {
-      width: 100%;
-      justify-content: flex-start;
-      background: transparent;
-      color: var(--text);
-      border: none;
-      border-radius: 7px;
-      min-height: 36px;
-      padding: 0 10px;
-      font-size: 0.85rem;
-    }
-
-    .dropdown-item:hover {
-      background: var(--bg-subtle);
-    }
-
-    .dropdown-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 5px 4px;
+    /* Main Content */
+    main {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
     /* Summary Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 20px;
     }
 
     .stat-card {
@@ -316,1067 +318,1537 @@
       border-radius: var(--radius-md);
       padding: 14px 16px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .stat-icon.sage {
-      background: var(--sage-soft);
-      color: var(--sage);
-    }
-
-    .stat-content {
-      min-width: 0;
     }
 
     .stat-label {
       font-size: 0.75rem;
-      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-soft);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .stat-value {
+      margin-top: 4px;
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      white-space: nowrap;
+      color: var(--ink);
+      line-height: 1.2;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .stat-value.date-val {
-      font-size: 1.12rem;
-    }
-
-    /* Filters Card */
-    .toolbar-card {
+    /* Panel / Card */
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
+      overflow: hidden;
     }
 
-    .filters-grid {
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+    }
+
+    .panel.is-collapsed .panel-header {
+      border-bottom: none;
+    }
+
+    .panel-header.is-clickable {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.14s ease;
+    }
+
+    .panel-header.is-clickable:hover {
+      background: var(--surface-alt);
+    }
+
+    .header-inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .active-filter-badge {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editing-badge {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    /* Form */
+    .form-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
-      gap: 10px;
-      align-items: end;
+      grid-template-columns: 1.2fr 0.7fr 1.1fr;
+      gap: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ink-secondary);
     }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .req {
+      color: var(--bookmark);
+      margin-left: 2px;
     }
 
-    .input-icon {
-      position: absolute;
-      left: 11px;
-      color: var(--text-soft);
-      pointer-events: none;
-      display: flex;
-    }
-
-    input[type="text"],
-    input[type="search"],
-    input[type="date"],
-    select,
-    textarea {
+    .input, .select, .textarea {
       width: 100%;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      min-height: 40px;
-      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9375rem;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    input.with-icon {
-      padding-left: 34px;
+    .input:hover, .select:hover, .textarea:hover {
+      border-color: var(--muted);
     }
 
-    textarea {
-      min-height: 130px;
+    .input.is-invalid, .textarea.is-invalid {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger-soft) 45%, var(--bg));
+    }
+
+    .textarea {
+      min-height: 112px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.55;
+      font-family: var(--font-serif);
     }
 
-    input::placeholder, textarea::placeholder {
-      color: var(--text-soft);
-    }
-
-    input:hover, select:hover, textarea:hover {
-      border-color: var(--accent);
-    }
-
-    .toolbar-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .toolbar-footer-left,
-    .toolbar-footer-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .sort-select {
-      min-height: 32px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-      width: auto;
-      background: var(--surface);
-    }
-
-    /* Sample banner */
-    .sample-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--badge-sample-bg);
-      color: var(--badge-sample-text);
+    /* Notes Formatting Toolbar & Preview */
+    .notes-editor {
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
     }
 
-    .sample-banner-text {
+    .notes-editor:hover {
+      border-color: var(--muted);
+    }
+
+    .notes-editor:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .notes-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      background: color-mix(in srgb, var(--surface-alt) 75%, var(--surface));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fmt-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .fmt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .fmt-btn:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .fmt-btn.is-active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+      color: var(--accent);
+    }
+
+    .fmt-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .fmt-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 3px;
+    }
+
+    .notes-editor .textarea {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      min-height: 360px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      line-height: 1.72;
+      resize: vertical;
+    }
+
+    .notes-editor .textarea:focus-visible {
+      outline: none;
+    }
+
+    .notes-preview {
+      min-height: 360px;
+      padding: 16px 18px;
+      font-family: var(--font-serif);
+      font-size: 1.01rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
+    .notes-preview.is-empty {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .rich-notes p {
+      margin: 0 0 0.65em;
+    }
+
+    .rich-notes p:last-child {
+      margin-bottom: 0;
+    }
+
+    .rich-notes h4 {
+      margin: 0.8em 0 0.35em;
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rich-notes h4:first-child {
+      margin-top: 0;
+    }
+
+    .rich-notes ul,
+    .rich-notes ol {
+      margin: 0.25em 0 0.7em;
+      padding-left: 1.35em;
+    }
+
+    .rich-notes li {
+      margin-bottom: 0.2em;
+    }
+
+    .rich-notes blockquote {
+      margin: 0.55em 0 0.75em;
+      padding: 0.35em 0 0.35em 0.9em;
+      border-left: 3px solid var(--accent);
+      background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+      border-radius: 0 6px 6px 0;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .rich-notes hr {
+      border: none;
+      border-top: 1px solid var(--border-strong);
+      margin: 0.85em 0;
+    }
+
+    .rich-notes strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .rich-notes u {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--accent);
+    }
+
+    .rich-notes a.note-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      overflow-wrap: anywhere;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+
+    .rich-notes a.note-link:hover {
+      color: var(--bookmark);
+      text-decoration-color: var(--bookmark);
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      min-height: 0;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .save-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* Entries List */
+    /* Toolbar / Search & Filters */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-box .input {
+      padding-left: 35px;
+      padding-right: 68px;
+      background: var(--surface);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 9px;
+      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-field label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .filter-field .input,
+    .filter-field .select {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    /* Data Tools Strip */
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .results-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Compact Topic-Only Entries List */
     .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+    }
+
+    .topic-row:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+      border-left-color: var(--bookmark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-row:active {
+      transform: translateY(1px);
+    }
+
+    .topic-row.is-sample {
+      border-left-color: var(--sample-ink);
+    }
+
+    .topic-row.is-editing {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .topic-row-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .topic-row-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .topic-row:hover .topic-row-chevron {
+      transform: translateX(2px);
+      color: var(--accent);
+    }
+
+    /* Full-Screen Study Detail & Editor Views */
+    #detail-modal,
+    #editor-modal {
+      padding: 0;
+      background: var(--bg);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .modal-fullscreen {
+      width: 100vw;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-fullscreen .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      flex-shrink: 0;
+      gap: 10px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+    }
+
+    .fullscreen-header-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-fullscreen .modal-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: block;
+      padding: 24px calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+    }
+
+    .editor-content {
+      width: 100%;
+      max-width: 760px;
+      min-height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #study-form {
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
+    .editor-notes-field {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-notes-field .notes-editor {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-notes-field .notes-editor .textarea,
+    .editor-notes-field .notes-preview {
+      flex: 1 1 auto;
+      min-height: 360px;
+    }
+
+    .editor-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .detail-content {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .detail-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .detail-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .detail-notes {
+      padding: 22px 0 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
+    .detail-notes.is-empty {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* Print-only full journal container */
+    .print-journal {
+      display: none;
+    }
+
     .entry-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
       padding: 18px 20px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .entry-card:hover {
       border-color: var(--border-strong);
+      border-left-color: var(--bookmark);
       box-shadow: var(--shadow-md);
     }
 
-    .entry-header {
+    .entry-card.is-sample {
+      border-left-color: var(--sample-ink);
+    }
+
+    .entry-card.is-editing {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .entry-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
     }
 
-    .entry-title-group {
+    .entry-heading {
       min-width: 0;
     }
 
-    .entry-meta {
+    .entry-meta-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 6px;
     }
 
     .entry-date {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .scripture-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .sample-pill {
+    .badge {
       display: inline-flex;
       align-items: center;
       font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--badge-sample-text);
-      background: var(--badge-sample-bg);
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .badge-scripture {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .badge-sample {
+      background: var(--sample-bg);
+      color: var(--sample-ink);
+      border: 1px solid var(--sample-border);
     }
 
     .entry-topic {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-      word-break: break-word;
+      color: var(--ink);
+      line-height: 1.28;
     }
 
-    .entry-actions {
+    .entry-controls {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .entry-notes {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--text);
-      white-space: pre-wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
       word-break: break-word;
-      line-height: 1.68;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
     }
 
-    .entry-notes.empty-notes {
-      color: var(--text-soft);
+    .entry-notes.is-empty {
       font-style: italic;
+      color: var(--muted);
     }
 
     /* Empty State */
     .empty-state {
+      text-align: center;
+      padding: 40px 20px;
       background: var(--surface);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 44px 24px;
-      text-align: center;
+      color: var(--muted);
     }
 
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-
-    .empty-state h2 {
-      margin: 0 0 6px;
+    .empty-state h3 {
+      margin: 8px 0 4px;
       font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: var(--text);
+      font-size: 1.15rem;
+      color: var(--ink);
     }
 
     .empty-state p {
-      margin: 0 auto 18px;
-      max-width: 400px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
+      margin: 0 0 14px;
+      font-size: 0.9rem;
     }
 
-    /* Modal */
+    /* Footer */
+    .app-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(23, 20, 17, 0.55);
-      backdrop-filter: blur(2px);
+      z-index: 90;
+      background: rgba(23, 20, 17, 0.56);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding-top: max(16px, env(safe-area-inset-top));
-      padding-right: max(16px, env(safe-area-inset-right));
-      padding-bottom: max(16px, env(safe-area-inset-bottom));
-      padding-left: max(16px, env(safe-area-inset-left));
-      z-index: 100;
-      overflow-y: auto;
+      padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .modal-backdrop.is-open {
       display: flex;
-      animation: fadeIn 0.16s ease;
     }
 
     .modal {
       width: 100%;
-      max-width: 560px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       overflow: hidden;
-      max-height: calc(100vh - 32px);
-      display: flex;
-      flex-direction: column;
-      animation: slideUp 0.18s ease;
-    }
-
-    .modal-sm {
-      max-width: 420px;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .modal-header h2 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.15rem;
     }
 
     .modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      gap: 12px;
-    }
-
-    .form-error {
-      font-size: 0.82rem;
-      color: var(--danger);
-      background: var(--danger-soft);
-      border: 1px solid rgba(161, 61, 54, 0.25);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      display: none;
-    }
-
-    .form-error.visible {
-      display: block;
-    }
-
-    .helper-text {
-      font-size: 0.78rem;
-      color: var(--text-soft);
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
     }
 
     .modal-footer {
+      padding: 12px 18px 16px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      padding: 14px 20px;
       border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
-      flex-wrap: wrap;
+      background: color-mix(in srgb, var(--surface-alt) 45%, var(--surface));
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .radio-option input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .radio-option strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .radio-option span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     /* Toast */
-    .toast-region {
+    .toast-container {
       position: fixed;
-      bottom: max(18px, calc(10px + env(safe-area-inset-bottom)));
-      right: max(18px, env(safe-area-inset-right));
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 120;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      z-index: 200;
+      align-items: center;
       pointer-events: none;
+      max-width: calc(100vw - 32px);
     }
 
     .toast {
-      background: var(--text);
+      pointer-events: auto;
+      background: var(--ink);
       color: var(--bg);
       padding: 10px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 500;
       box-shadow: var(--shadow-lg);
-      pointer-events: auto;
       display: flex;
       align-items: center;
       gap: 8px;
-      animation: slideUp 0.18s ease;
+      animation: toastIn 0.2s ease;
     }
 
-    /* Print header (hidden on screen) */
-    .print-header {
-      display: none;
+    .toast.is-error {
+      background: var(--danger);
+      color: #fff;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .toast.is-success {
+      background: var(--success);
+      color: #fff;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes slideUp {
+    @keyframes toastIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Print header hidden on screen */
+    .print-header {
+      display: none;
+    }
+
     /* Responsive */
     @media (max-width: 760px) {
-      .filters-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
       }
-      .filters-grid .field-search {
+      .form-grid .field-scripture {
         grid-column: 1 / -1;
       }
-      .filters-grid .field-topic {
+      .filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .filter-row .filter-topic {
         grid-column: 1 / -1;
       }
     }
 
-    @media (max-width: 580px) {
-      .app-shell {
-        padding-top: max(14px, calc(10px + env(safe-area-inset-top)));
-        padding-right: max(12px, env(safe-area-inset-right));
-        padding-bottom: max(56px, calc(28px + env(safe-area-inset-bottom)));
-        padding-left: max(12px, env(safe-area-inset-left));
+    @media (max-width: 540px) {
+      .brand-text p {
+        display: none;
       }
       .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .stat-card {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .entry-top {
+        flex-direction: column;
+      }
+      .entry-controls {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .kbd-hint {
+        display: none;
+      }
+      .search-box .input {
+        padding-right: 12px;
+      }
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
+      .btn-label-hide-xs {
+        display: none;
+      }
+      .notes-editor .textarea,
+      .notes-preview {
+        min-height: 260px;
         padding: 12px 14px;
       }
-      .form-row-2 {
-        grid-template-columns: 1fr;
+      .modal-fullscreen .modal-body {
+        padding: 18px calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
       }
-      .entry-card {
-        padding: 15px 16px;
+      .editor-notes-field .notes-editor .textarea,
+      .editor-notes-field .notes-preview {
+        min-height: 260px;
       }
-      .header-actions {
-        width: 100%;
-      }
-      .header-actions .btn-primary {
-        flex: 1;
-      }
-      .toast-region {
-        left: max(12px, env(safe-area-inset-left));
-        right: max(12px, env(safe-area-inset-right));
-        bottom: max(12px, calc(8px + env(safe-area-inset-bottom)));
-      }
-      .toast {
-        justify-content: center;
+      .detail-notes {
+        font-size: 1.01rem;
+        line-height: 1.72;
       }
     }
 
-    /* Print-friendly styles */
+    /* Print-Friendly Journal View */
     @media print {
-      :root, [data-theme="dark"] {
-        --bg: #ffffff;
-        --surface: #ffffff;
-        --text: #111111;
-        --text-muted: #444444;
-        --text-soft: #555555;
-        --border: #d5d5d5;
-        --border-strong: #bbbbbb;
-        --accent: #333333;
-        --accent-soft: #f2f2f2;
-      }
-
       body {
-        background: #fff !important;
-        color: #111 !important;
-        font-size: 11pt;
+        background: #ffffff !important;
+        color: #1a1612 !important;
+        padding: 0 !important;
       }
-
-      .app-shell {
+      .app-header,
+      #study-form-panel,
+      #search-filter-panel,
+      .toolbar,
+      .utility-bar,
+      .entry-controls,
+      .app-footer,
+      .modal-backdrop,
+      .toast-container,
+      .stats-grid {
+        display: none !important;
+      }
+      .container {
         max-width: 100%;
         padding: 0;
       }
-
-      .app-header,
-      .toolbar-card,
-      .sample-banner,
-      .entry-actions,
-      .modal-backdrop,
-      .toast-region,
-      .empty-state button {
+      .entries-list {
         display: none !important;
       }
-
+      .print-journal {
+        display: flex !important;
+        flex-direction: column;
+        gap: 14px;
+      }
       .print-header {
         display: block;
-        border-bottom: 2px solid #222;
+        border-bottom: 2px solid #2c241d;
         padding-bottom: 10px;
-        margin-bottom: 18px;
+        margin-bottom: 20px;
       }
-
       .print-header h1 {
         margin: 0;
         font-family: var(--font-serif);
-        font-size: 20pt;
+        font-size: 24pt;
       }
-
       .print-header p {
         margin: 4px 0 0;
-        color: #555;
         font-size: 10pt;
+        color: #555;
       }
-
-      .stats-grid {
-        grid-template-columns: repeat(3, 1fr);
-        margin-bottom: 18px;
-      }
-
-      .stat-card {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        padding: 10px 12px;
-      }
-
-      .stat-icon {
-        display: none;
-      }
-
       .entry-card {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        padding: 14px 16px;
-        margin-bottom: 12px;
+        border: 1px solid #d4cbbd !important;
+        border-left: 4px solid #6b4a32 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 14px;
       }
-
-      .scripture-pill {
-        border: 1px solid #ccc;
+      .badge-scripture {
+        background: #f5efe4 !important;
+        color: #4f3522 !important;
+        border: 1px solid #cbb89d !important;
+      }
+      .entry-notes {
+        color: #2c241d !important;
+      }
+      .rich-notes a.note-link {
+        color: #4f3522 !important;
+        text-decoration: underline !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Print Header -->
-    <div class="print-header">
-      <h1>Bible Study Journal</h1>
-      <p id="printSubtitle">Printed study log</p>
-    </div>
-
-    <!-- Header -->
-    <header class="app-header">
+  <header class="app-header">
+    <div class="container header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-            <path d="M12 6.5v6"/>
-            <path d="M9.5 9h5"/>
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8v9M27.5 12.5h9" stroke="#8c6744" stroke-width="3" stroke-linecap="round"/>
+            <rect x="8" y="21" width="48" height="31" rx="4.5" fill="#6b4a32"/>
+            <path d="M12 24.5l19 2.2v21.8l-19-2.2z" fill="#fdfaf3" stroke="#cbb89d" stroke-width="1"/>
+            <path d="M52 24.5l-19 2.2v21.8l19-2.2z" fill="#f8f3e8" stroke="#cbb89d" stroke-width="1"/>
+            <path d="M32 25.5v23" stroke="#a98f70" stroke-width="1.8"/>
+            <path d="M17 31l10 1M17 35.5l10 1M17 40l10 1M37 32l10-1M37 36.5l10-1M37 41l10-1" stroke="#c8baa3" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M40 25h5.5v30L42.75 51 40 55z" fill="#9e3d30"/>
           </svg>
         </div>
-        <div>
+        <div class="brand-text">
           <h1>Bible Study Tracker</h1>
-          <p>Capture Scripture reflections, insights, and study notes</p>
+          <p>Personal Scripture Journal</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn-primary" id="newEntryBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
-          Add Study
+        <button type="button" class="btn btn-primary" id="new-entry-btn" aria-label="New Study Entry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="btn-label-hide-xs">New Entry</span>
         </button>
-
-        <div class="menu-wrap">
-          <button type="button" class="btn-secondary" id="backupMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="backupMenu">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Backup &amp; Print
-          </button>
-          <div class="dropdown-menu" id="backupMenu" role="menu">
-            <button type="button" class="dropdown-item" id="exportJsonBtn" role="menuitem">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-              </svg>
-              Export JSON Backup
-            </button>
-            <button type="button" class="dropdown-item" id="importJsonBtn" role="menuitem">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              Import JSON Backup
-            </button>
-            <button type="button" class="dropdown-item" id="exportCsvBtn" role="menuitem">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M3 9h18M9 21V9"/>
-              </svg>
-              Export CSV
-            </button>
-            <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-item" id="printBtn" role="menuitem">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
-              </svg>
-              Print-Friendly View
-            </button>
-          </div>
-          <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only" />
-        </div>
-
-        <button type="button" class="btn-secondary btn-icon" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle light or dark mode">
-          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+        <button type="button" class="btn btn-icon" id="theme-toggle-btn" title="Toggle light/dark mode" aria-label="Toggle light or dark mode">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Print Header (visible only when printing) -->
+    <div class="print-header">
+      <h1>Bible Study Journal</h1>
+      <p id="print-subtitle">Printed study entries</p>
+    </div>
 
     <!-- Summary Stats -->
     <section class="stats-grid" aria-label="Study summary statistics">
       <div class="stat-card">
-        <div class="stat-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          </svg>
-        </div>
-        <div class="stat-content">
-          <div class="stat-label">Total Entries</div>
-          <div class="stat-value" id="statTotal">0</div>
-        </div>
+        <div class="stat-label">Total Entries</div>
+        <div class="stat-value" id="stat-total">0</div>
       </div>
-
       <div class="stat-card">
-        <div class="stat-icon sage" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"/>
-            <line x1="16" y1="2" x2="16" y2="6"/>
-            <line x1="8" y1="2" x2="8" y2="6"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-        </div>
-        <div class="stat-content">
-          <div class="stat-label">Most Recent Study</div>
-          <div class="stat-value date-val" id="statRecent">—</div>
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-            <line x1="7" y1="7" x2="7.01" y2="7"/>
-          </svg>
-        </div>
-        <div class="stat-content">
-          <div class="stat-label">Unique Topics</div>
-          <div class="stat-value" id="statTopics">0</div>
-        </div>
+        <div class="stat-label">Most Recent Study</div>
+        <div class="stat-value" id="stat-recent">—</div>
       </div>
     </section>
 
-    <!-- Search & Filter Toolbar -->
-    <section class="toolbar-card" aria-label="Search and filter studies">
-      <div class="filters-grid">
-        <div class="field field-search">
-          <label for="searchInput">Search</label>
-          <div class="input-wrap">
-            <span class="input-icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-            </span>
-            <input type="search" id="searchInput" class="with-icon" placeholder="Topic, scripture, or notes…" />
+    <!-- Record a Study Launch Bar (opens full-screen editor) -->
+    <section class="panel is-collapsed" id="study-form-panel" aria-label="Record a study">
+      <div class="panel-header is-clickable" id="study-form-header">
+        <h2 class="panel-title">Record a Study</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="toggle-form-btn">+ Record a Study</button>
+      </div>
+    </section>
+
+    <!-- Collapsible Search & Filter Panel -->
+    <section class="panel is-collapsed" id="search-filter-panel" aria-label="Search and filter studies">
+      <div class="panel-header is-clickable" id="search-filter-header">
+        <h2 class="panel-title">
+          <span>Search &amp; Filter</span>
+          <span class="active-filter-badge" id="active-filter-badge" hidden>Active</span>
+        </h2>
+        <div class="header-inline-actions">
+          <button type="button" class="btn btn-sm" id="header-clear-filters-btn" hidden>Clear</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-search-btn" aria-expanded="false">Expand</button>
+        </div>
+      </div>
+      <div class="panel-body" id="search-filter-body" hidden>
+        <div class="toolbar">
+          <div class="search-row">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="search-input" class="input" placeholder="Search topic, scripture reference, or notes…" aria-label="Search studies">
+              <span class="kbd-hint" id="kbd-hint">Ctrl+K</span>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-field filter-topic">
+              <label for="filter-topic">Topic</label>
+              <select id="filter-topic" class="select">
+                <option value="">All topics</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-from">From date</label>
+              <input type="date" id="filter-from" class="input">
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-to">To date</label>
+              <input type="date" id="filter-to" class="input">
+            </div>
+
+            <div class="filter-field">
+              <label for="sort-order">Sort</label>
+              <select id="sort-order" class="select">
+                <option value="desc">Newest first</option>
+                <option value="asc">Oldest first</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-sm" id="clear-filters-btn" style="min-height:36px">Reset Filters</button>
           </div>
         </div>
-
-        <div class="field field-topic">
-          <label for="topicFilter">Topic</label>
-          <select id="topicFilter">
-            <option value="">All topics</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="dateFrom">From date</label>
-          <input type="date" id="dateFrom" />
-        </div>
-
-        <div class="field">
-          <label for="dateTo">To date</label>
-          <input type="date" id="dateTo" />
-        </div>
-      </div>
-
-      <div class="toolbar-footer">
-        <div class="toolbar-footer-left">
-          <span id="resultsCount">0 entries</span>
-          <button type="button" class="btn-ghost btn-sm" id="clearFiltersBtn" style="display:none">Clear filters</button>
-        </div>
-        <div class="toolbar-footer-right">
-          <label for="sortSelect" style="font-weight:500;">Sort:</label>
-          <select id="sortSelect" class="sort-select">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
-        </div>
       </div>
     </section>
 
-    <!-- Sample Banner (only shown when sample entries exist) -->
-    <div class="sample-banner" id="sampleBanner" style="display:none">
-      <div class="sample-banner-text">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="16" x2="12" y2="12"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
-        </svg>
-        <span>Showing sample entries to help you get started. Edit or remove them anytime.</span>
+    <div class="utility-bar">
+        <div class="results-meta" id="results-meta">Showing 0 of 0 entries</div>
+        <div class="utility-actions">
+          <button type="button" class="btn btn-sm" id="export-json-btn">Export JSON</button>
+          <button type="button" class="btn btn-sm" id="import-json-btn">Import JSON</button>
+          <button type="button" class="btn btn-sm" id="export-csv-btn">CSV</button>
+          <button type="button" class="btn btn-sm" id="print-btn">Print Journal</button>
+        </div>
       </div>
-      <button type="button" class="btn-secondary btn-sm" id="removeSamplesBtn">Remove samples</button>
-    </div>
 
-    <!-- Entries List -->
-    <main id="entriesContainer" class="entries-list" aria-live="polite"></main>
+    <!-- Chronological Entries List -->
+    <section class="entries-list" id="entries-list" aria-live="polite" aria-label="Saved study entries"></section>
+
+    <!-- Print-Only Full Journal View -->
+    <section class="print-journal" id="print-journal" aria-hidden="true"></section>
+
+    <footer class="app-footer">
+      <span>Ready for iPhone Home Screen (Share → Add to Home Screen)</span>
+      <span id="footer-storage-note">Offline-ready · Stored locally in your browser</span>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Study Detail View -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal modal-fullscreen">
+      <div class="modal-header">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="detail-modal" aria-label="Back to studies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="detail-header-actions">
+          <button type="button" class="btn btn-sm btn-danger" id="detail-delete-btn">Delete</button>
+          <button type="button" class="btn btn-sm btn-primary" id="detail-edit-btn">Edit Study</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detail-scroll-body">
+        <div class="detail-content">
+          <h2 class="detail-title" id="detail-modal-title">Study Topic</h2>
+          <div class="detail-meta-row">
+            <span class="entry-date" id="detail-date"></span>
+            <span class="badge badge-scripture" id="detail-scripture"></span>
+            <span class="badge badge-sample" id="detail-sample-badge" hidden>Sample</span>
+          </div>
+          <div class="detail-notes rich-notes" id="detail-notes"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Add / Edit Entry Modal -->
-  <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+  <!-- Full-Screen Study Editor View -->
+  <div class="modal-backdrop" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="form-heading">
+    <div class="modal modal-fullscreen">
+      <div class="modal-header">
+        <button type="button" class="btn btn-ghost btn-sm" id="editor-cancel-btn" aria-label="Cancel and go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Cancel</span>
+        </button>
+        <span class="fullscreen-header-title" id="form-heading">New Study</span>
+        <div class="detail-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="header-save-btn">Save Study</button>
+        </div>
+      </div>
+      <div class="modal-body" id="editor-scroll-body">
+        <div class="editor-content">
+          <form id="study-form" novalidate>
+            <input type="hidden" id="entry-id">
+            <div class="form-grid">
+              <div class="field">
+                <label for="entry-topic">Topic <span class="req">*</span></label>
+                <input type="text" id="entry-topic" class="input" placeholder="e.g., Sermon on the Mount" list="topic-suggestions" required>
+                <datalist id="topic-suggestions"></datalist>
+                <div class="field-error" id="err-topic"></div>
+              </div>
+
+              <div class="field">
+                <label for="entry-date">Date <span class="req">*</span></label>
+                <input type="date" id="entry-date" class="input" required>
+                <div class="field-error" id="err-date"></div>
+              </div>
+
+              <div class="field field-scripture">
+                <label for="entry-scripture">Scripture <span class="req">*</span></label>
+                <input type="text" id="entry-scripture" class="input" placeholder="e.g., Matthew 5:1–12; Luke 6:20–23" required>
+                <div class="field-error" id="err-scripture"></div>
+              </div>
+            </div>
+
+            <div class="field editor-notes-field">
+              <label for="entry-notes">Notes</label>
+              <div class="notes-editor">
+                <div class="notes-toolbar" role="toolbar" aria-label="Notes formatting tools">
+                  <div class="fmt-group">
+                    <button type="button" class="fmt-btn" data-fmt="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+                    <button type="button" class="fmt-btn" data-fmt="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+                    <button type="button" class="fmt-btn" data-fmt="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+                    <span class="fmt-sep" aria-hidden="true"></span>
+                    <button type="button" class="fmt-btn" data-fmt="heading" title="Subheading" aria-label="Subheading">H</button>
+                    <button type="button" class="fmt-btn" data-fmt="bullet" title="Bullet list" aria-label="Bullet list">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+                    </button>
+                    <button type="button" class="fmt-btn" data-fmt="number" title="Numbered list" aria-label="Numbered list">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><path d="M4 6h1v4M4 10h2M4 15.5a1.5 1.5 0 0 1 3 0c0 1-1.5 1.5-3 2.5h3"/></svg>
+                    </button>
+                    <button type="button" class="fmt-btn" data-fmt="quote" title="Scripture blockquote" aria-label="Blockquote">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h4"/><path d="M14 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h4"/></svg>
+                    </button>
+                    <button type="button" class="fmt-btn" data-fmt="divider" title="Horizontal divider" aria-label="Insert divider">―</button>
+                  </div>
+                  <div class="fmt-group">
+                    <button type="button" class="fmt-btn" id="notes-preview-toggle" title="Toggle formatted preview" aria-pressed="false">Preview</button>
+                  </div>
+                </div>
+                <textarea id="entry-notes" class="textarea" rows="14" placeholder="Observations, cross-references, questions, and takeaways… (supports **bold**, *italic*, __underline__, lists, and > quotes)"></textarea>
+                <div id="notes-preview" class="notes-preview rich-notes" hidden></div>
+              </div>
+            </div>
+
+            <div class="editor-footer-meta">
+              <span class="save-hint" id="storage-status">Saved automatically on this device</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-form-btn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="entryModalTitle">Add Study Entry</h2>
-        <button type="button" class="btn-ghost btn-icon" id="closeEntryModalBtn" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <form id="entryForm" novalidate>
-        <div class="modal-body">
-          <div class="form-error" id="formError" role="alert"></div>
-          <input type="hidden" id="entryId" />
-
-          <div class="form-row-2">
-            <div class="field">
-              <label for="entryTopic">Topic *</label>
-              <input type="text" id="entryTopic" list="topicSuggestions" placeholder="e.g., Peace in Difficult Seasons" required />
-              <datalist id="topicSuggestions"></datalist>
-            </div>
-            <div class="field">
-              <label for="entryDate">Date *</label>
-              <input type="date" id="entryDate" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="entryScripture">Scripture *</label>
-            <input type="text" id="entryScripture" placeholder="e.g., Philippians 4:6–7; Psalm 23" required />
-            <span class="helper-text">Book, chapter, and verse references</span>
-          </div>
-
-          <div class="field">
-            <label for="entryNotes">Notes *</label>
-            <textarea id="entryNotes" placeholder="Key observations, context, questions, reflections, or prayer points…" required></textarea>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary" id="cancelEntryBtn">Cancel</button>
-          <button type="submit" class="btn-primary" id="saveEntryBtn">Save Study</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Confirm Delete Modal -->
-  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h2 id="deleteModalTitle">Delete Study Entry?</h2>
-        <button type="button" class="btn-ghost btn-icon" id="closeDeleteModalBtn" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <h2 id="delete-modal-title">Delete Study Entry?</h2>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal="delete-modal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;color:var(--text-muted);" id="deleteModalMessage">
-          This will permanently remove this study entry from your tracker.
-        </p>
+        <p style="margin:0">Are you sure you want to delete <strong id="delete-entry-label">this entry</strong>? This removes it from local storage immediately.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
-        <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+        <button type="button" class="btn" data-close-modal="delete-modal">Cancel</button>
+        <button type="button" class="btn btn-danger-solid" id="confirm-delete-btn">Delete Entry</button>
       </div>
     </div>
   </div>
 
-  <!-- Import Mode Modal -->
-  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-    <div class="modal modal-sm">
+  <!-- Import JSON Modal -->
+  <div class="modal-backdrop" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal">
       <div class="modal-header">
-        <h2 id="importModalTitle">Import JSON Backup</h2>
-        <button type="button" class="btn-ghost btn-icon" id="closeImportModalBtn" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <h2 id="import-modal-title">Import Study JSON</h2>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal="import-modal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;color:var(--text-muted);" id="importModalMessage">
-          Ready to import entries from your backup file.
-        </p>
+        <div class="field">
+          <label for="import-file-input">Choose a JSON backup file</label>
+          <input type="file" id="import-file-input" class="input" accept=".json,application/json">
+        </div>
+        <div class="field">
+          <label for="import-textarea">Or paste exported JSON</label>
+          <textarea id="import-textarea" class="textarea" style="min-height:90px;font-family:monospace;font-size:0.8rem" placeholder='[{"topic":"...","date":"2026-12-26","scripture":"...","notes":"..."}]'></textarea>
+        </div>
+        <div class="radio-group" role="radiogroup" aria-label="Import mode">
+          <label class="radio-option">
+            <input type="radio" name="import-mode" value="merge" checked>
+            <div>
+              <strong>Merge</strong>
+              <span>Keep current entries &amp; add new ones</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="import-mode" value="replace">
+            <div>
+              <strong>Replace</strong>
+              <span>Overwrite all current entries</span>
+            </div>
+          </label>
+        </div>
+        <div class="field-error" id="import-error"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn-secondary" id="cancelImportBtn">Cancel</button>
-        <button type="button" class="btn-secondary" id="importReplaceBtn">Replace All</button>
-        <button type="button" class="btn-primary" id="importMergeBtn">Merge</button>
+        <button type="button" class="btn" data-close-modal="import-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirm-import-btn">Import Entries</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Container -->
-  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <script>
-    (() => {
+    (function () {
+      'use strict';
+
       const STORAGE_KEY = 'bible_study_tracker_entries_v1';
       const THEME_KEY = 'bible_study_tracker_theme_v1';
-      const INIT_KEY = 'bible_study_tracker_initialized_v1';
 
       function getTodayISO() {
-        const d = new Date();
-        const year = d.getFullYear();
-        const month = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
       }
 
-      function addDaysISO(isoDate, deltaDays) {
-        const [y, m, d] = isoDate.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        dt.setDate(dt.getDate() + deltaDays);
-        const yy = dt.getFullYear();
-        const mm = String(dt.getMonth() + 1).padStart(2, '0');
-        const dd = String(dt.getDate()).padStart(2, '0');
-        return `${yy}-${mm}-${dd}`;
+      function offsetDateISO(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
       }
 
       function createSampleEntries() {
-        const today = getTodayISO();
+        const nowIso = new Date().toISOString();
         return [
           {
-            id: 'sample-1',
-            topic: 'Finding Peace in Anxiety',
-            date: today,
-            scripture: 'Philippians 4:6–7',
-            notes: 'Observation: Paul pairs prayer and petition with thanksgiving before promising peace.\n\nReflection: Instead of trying to solve every worry alone, bringing specific concerns to God shifts my focus to His faithfulness. Notice the peace is described as guarding our hearts and minds like a sentry.\n\nApplication: Pause this evening to write out three worries and pair each one with a concrete reason for gratitude.',
+            id: 'sample-psalm-23',
+            topic: 'The Good Shepherd',
+            date: offsetDateISO(1),
+            scripture: 'Psalm 23:1–6; John 10:11–15',
+            notes: 'Noticed the shift from talking about God ("He makes me lie down") in verses 1–3 to speaking directly to God ("You are with me") in verses 4–5.\n\nCross-reference: Ezekiel 34:11–16 and John 10 show how the shepherd metaphor carries straight into Jesus’ teaching.\n\nReflection: Rest is described as something provided, not earned.',
             isSample: true,
-            createdAt: Date.now()
+            createdAt: nowIso,
+            updatedAt: nowIso
           },
           {
-            id: 'sample-2',
-            topic: 'The Good Shepherd',
-            date: addDaysISO(today, -3),
-            scripture: 'Psalm 23:1–6',
-            notes: 'Observation: The psalm moves from third-person description ("He leads me") to direct second-person intimacy ("You are with me") right in the valley.\n\nReflection: Goodness and mercy are not just waiting at the finish line—they actively pursue us throughout the journey.\n\nQuestion to revisit: What does resting beside "still waters" look like in a busy week?',
+            id: 'sample-romans-8',
+            topic: 'Assurance & Perseverance',
+            date: offsetDateISO(5),
+            scripture: 'Romans 8:1–4, 31–39',
+            notes: 'Chapter 8 opens with "no condemnation" and closes with "no separation."\n\nKey phrases:\n- Walk according to the Spirit\n- All things work together for good\n- More than conquerors through Him who loved us\n\nQuestion to revisit: How does verse 26 (the Spirit interceding) reshape how I approach quiet prayer?',
             isSample: true,
-            createdAt: Date.now() - 1000
+            createdAt: nowIso,
+            updatedAt: nowIso
           }
         ];
       }
 
-      function generateId() {
-        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-          return window.crypto.randomUUID();
-        }
-        return 'entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      }
+      let storageAvailable = true;
+      let entries = [];
+      let pendingDeleteId = null;
+      let viewingEntryId = null;
+      let returnToDetailId = null;
 
       // Safe localStorage wrappers
-      function safeGet(key) {
+      function safeGetItem(key) {
         try {
           return window.localStorage.getItem(key);
         } catch (err) {
+          storageAvailable = false;
           return null;
         }
       }
 
-      function safeSet(key, value) {
+      function safeSetItem(key, value) {
         try {
           window.localStorage.setItem(key, value);
           return true;
         } catch (err) {
+          storageAvailable = false;
           return false;
         }
       }
 
-      // State
-      let entries = [];
-      let pendingDeleteId = null;
-      let pendingImportEntries = null;
-      let storageAvailable = true;
+      function loadEntries() {
+        const raw = safeGetItem(STORAGE_KEY);
+        if (raw === null) {
+          entries = createSampleEntries();
+          saveEntries(false);
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            entries = parsed.map(normalizeEntry).filter(Boolean);
+          } else {
+            entries = [];
+          }
+        } catch (err) {
+          entries = [];
+        }
+      }
 
-      // DOM References
-      const els = {
-        newEntryBtn: document.getElementById('newEntryBtn'),
-        backupMenuBtn: document.getElementById('backupMenuBtn'),
-        backupMenu: document.getElementById('backupMenu'),
-        exportJsonBtn: document.getElementById('exportJsonBtn'),
-        importJsonBtn: document.getElementById('importJsonBtn'),
-        importFileInput: document.getElementById('importFileInput'),
-        exportCsvBtn: document.getElementById('exportCsvBtn'),
-        printBtn: document.getElementById('printBtn'),
-        printSubtitle: document.getElementById('printSubtitle'),
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
-        themeIconSun: document.getElementById('themeIconSun'),
-        themeIconMoon: document.getElementById('themeIconMoon'),
+      function saveEntries(showStatus) {
+        const ok = safeSetItem(STORAGE_KEY, JSON.stringify(entries));
+        const statusEl = document.getElementById('storage-status');
+        const footerNote = document.getElementById('footer-storage-note');
+        if (!ok) {
+          statusEl.textContent = 'Temporary session storage (browser blocked localStorage)';
+          footerNote.textContent = 'Export JSON regularly to back up entries';
+        } else if (showStatus) {
+          statusEl.textContent = 'Saved locally just now';
+        } else {
+          statusEl.textContent = 'Saved automatically on this device';
+        }
+      }
 
-        statTotal: document.getElementById('statTotal'),
-        statRecent: document.getElementById('statRecent'),
-        statTopics: document.getElementById('statTopics'),
+      function normalizeEntry(obj) {
+        if (!obj || typeof obj !== 'object') return null;
+        const topic = String(obj.topic || '').trim();
+        const scripture = String(obj.scripture || '').trim();
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(String(obj.date || ''))
+          ? String(obj.date)
+          : getTodayISO();
+        if (!topic && !scripture && !obj.notes) return null;
+        return {
+          id: obj.id ? String(obj.id) : generateId(),
+          topic: topic || 'Untitled Study',
+          date: date,
+          scripture: scripture || '—',
+          notes: String(obj.notes || ''),
+          isSample: Boolean(obj.isSample),
+          createdAt: obj.createdAt || new Date().toISOString(),
+          updatedAt: obj.updatedAt || new Date().toISOString()
+        };
+      }
 
-        searchInput: document.getElementById('searchInput'),
-        topicFilter: document.getElementById('topicFilter'),
-        dateFrom: document.getElementById('dateFrom'),
-        dateTo: document.getElementById('dateTo'),
-        sortSelect: document.getElementById('sortSelect'),
-        resultsCount: document.getElementById('resultsCount'),
-        clearFiltersBtn: document.getElementById('clearFiltersBtn'),
-
-        sampleBanner: document.getElementById('sampleBanner'),
-        removeSamplesBtn: document.getElementById('removeSamplesBtn'),
-        entriesContainer: document.getElementById('entriesContainer'),
-
-        entryModal: document.getElementById('entryModal'),
-        entryModalTitle: document.getElementById('entryModalTitle'),
-        closeEntryModalBtn: document.getElementById('closeEntryModalBtn'),
-        cancelEntryBtn: document.getElementById('cancelEntryBtn'),
-        entryForm: document.getElementById('entryForm'),
-        formError: document.getElementById('formError'),
-        entryId: document.getElementById('entryId'),
-        entryTopic: document.getElementById('entryTopic'),
-        topicSuggestions: document.getElementById('topicSuggestions'),
-        entryDate: document.getElementById('entryDate'),
-        entryScripture: document.getElementById('entryScripture'),
-        entryNotes: document.getElementById('entryNotes'),
-        saveEntryBtn: document.getElementById('saveEntryBtn'),
-
-        deleteModal: document.getElementById('deleteModal'),
-        closeDeleteModalBtn: document.getElementById('closeDeleteModalBtn'),
-        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
-        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
-        deleteModalMessage: document.getElementById('deleteModalMessage'),
-
-        importModal: document.getElementById('importModal'),
-        closeImportModalBtn: document.getElementById('closeImportModalBtn'),
-        cancelImportBtn: document.getElementById('cancelImportBtn'),
-        importReplaceBtn: document.getElementById('importReplaceBtn'),
-        importMergeBtn: document.getElementById('importMergeBtn'),
-        importModalMessage: document.getElementById('importModalMessage'),
-
-        toastRegion: document.getElementById('toastRegion')
-      };
-
-      // Helpers
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function generateId() {
+        return 'study-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       }
 
       function formatDisplayDate(iso) {
         if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '—';
-        const [y, m, d] = iso.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
+        const parts = iso.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
         return dt.toLocaleDateString(undefined, {
           year: 'numeric',
           month: 'short',
@@ -1384,349 +1856,663 @@
         });
       }
 
-      function showToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.textContent = message;
-        els.toastRegion.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.2s ease';
-          setTimeout(() => toast.remove(), 220);
-        }, 2800);
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function saveEntries() {
-        const ok = safeSet(STORAGE_KEY, JSON.stringify(entries));
-        if (!ok && storageAvailable) {
-          storageAvailable = false;
-          showToast('Saved for this session (browser storage unavailable).');
-        }
+      function applyTextStyles(str) {
+        return str
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/__(.+?)__/g, '<u>$1</u>')
+          .replace(/(^|[^*])\*([^\s*](?:.*?[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
       }
 
-      function loadEntries() {
-        const initialized = safeGet(INIT_KEY);
-        const raw = safeGet(STORAGE_KEY);
-        if (raw !== null) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              entries = parsed.map(normalizeEntry).filter(Boolean);
-              return;
+      function normalizeSafeHref(escapedUrl) {
+        const trimmed = String(escapedUrl || '').trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (/^www\./i.test(trimmed)) return 'https://' + trimmed;
+        return null;
+      }
+
+      function splitTrailingUrlPunct(escapedUrl) {
+        let url = escapedUrl;
+        let trailing = '';
+        while (url.length > 0) {
+          if (/(?:&quot;|&#39;|&gt;|&lt;)$/.test(url)) {
+            const m = url.match(/(?:&quot;|&#39;|&gt;|&lt;)$/);
+            trailing = m[0] + trailing;
+            url = url.slice(0, -m[0].length);
+            continue;
+          }
+          const last = url[url.length - 1];
+          if (/[.,;:!?]/.test(last)) {
+            trailing = last + trailing;
+            url = url.slice(0, -1);
+            continue;
+          }
+          if (last === ')') {
+            const opens = (url.match(/\(/g) || []).length;
+            const closes = (url.match(/\)/g) || []).length;
+            if (closes > opens) {
+              trailing = ')' + trailing;
+              url = url.slice(0, -1);
+              continue;
             }
-          } catch (err) {
-            // Fall through if corrupted
+          }
+          if (last === ']') {
+            const opens = (url.match(/\[/g) || []).length;
+            const closes = (url.match(/\]/g) || []).length;
+            if (closes > opens) {
+              trailing = ']' + trailing;
+              url = url.slice(0, -1);
+              continue;
+            }
+          }
+          break;
+        }
+        return { url: url, trailing: trailing };
+      }
+
+      function formatInlineMarkdown(escapedLine) {
+        const tokens = [];
+        function stash(anchorHtml) {
+          const key = '\u0000LINK' + tokens.length + '\u0000';
+          tokens.push(anchorHtml);
+          return key;
+        }
+
+        // 1. Standard Markdown links: [label](https://... | http://... | www....)
+        let working = escapedLine.replace(
+          /\[([^\]\n]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)/gi,
+          function (match, label, rawUrl) {
+            const href = normalizeSafeHref(rawUrl);
+            if (!href) return match;
+            const styledLabel = applyTextStyles(label);
+            return stash('<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="note-link">' + styledLabel + '</a>');
+          }
+        );
+
+        // 2. Bare URLs: https://..., http://..., or www....
+        working = working.replace(
+          /(^|[\s([{"'`>]|&quot;|&#39;)((?:https?:\/\/|www\.)[^\s<]+)/gi,
+          function (match, prefix, candidate) {
+            const split = splitTrailingUrlPunct(candidate);
+            const href = normalizeSafeHref(split.url);
+            if (!href || split.url.length < 5) return match;
+            return prefix + stash('<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="note-link">' + split.url + '</a>') + split.trailing;
+          }
+        );
+
+        // 3. Apply bold, underline, italic without touching URLs inside placeholders
+        working = applyTextStyles(working);
+
+        // 4. Restore stashed <a> tags
+        return working.replace(/\u0000LINK(\d+)\u0000/g, function (_, idx) {
+          return tokens[Number(idx)] || '';
+        });
+      }
+
+      function renderFormattedNotes(raw) {
+        const text = String(raw || '').replace(/\r\n/g, '\n');
+        if (!text.trim()) return '';
+
+        const lines = text.split('\n');
+        const htmlParts = [];
+        let listType = null;
+        let inQuote = false;
+        let paraLines = [];
+
+        function flushPara() {
+          if (paraLines.length > 0) {
+            htmlParts.push('<p>' + paraLines.map(formatInlineMarkdown).join('<br>') + '</p>');
+            paraLines = [];
           }
         }
-        if (!initialized) {
-          entries = createSampleEntries();
-          safeSet(INIT_KEY, '1');
-          saveEntries();
+
+        function closeList() {
+          if (listType) {
+            htmlParts.push('</' + listType + '>');
+            listType = null;
+          }
+        }
+
+        function closeQuote() {
+          if (inQuote) {
+            htmlParts.push('</blockquote>');
+            inQuote = false;
+          }
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const rawLine = lines[i];
+          const trimmed = rawLine.trim();
+
+          if (!trimmed) {
+            flushPara();
+            closeList();
+            closeQuote();
+            continue;
+          }
+
+          if (/^---+$/.test(trimmed)) {
+            flushPara();
+            closeList();
+            closeQuote();
+            htmlParts.push('<hr>');
+            continue;
+          }
+
+          const headingMatch = trimmed.match(/^#{1,3}\s+(.+)$/);
+          if (headingMatch) {
+            flushPara();
+            closeList();
+            closeQuote();
+            htmlParts.push('<h4>' + formatInlineMarkdown(escapeHtml(headingMatch[1])) + '</h4>');
+            continue;
+          }
+
+          const quoteMatch = rawLine.match(/^\s*>\s?(.*)$/);
+          if (quoteMatch) {
+            flushPara();
+            closeList();
+            if (!inQuote) {
+              htmlParts.push('<blockquote>');
+              inQuote = true;
+            }
+            htmlParts.push('<p>' + formatInlineMarkdown(escapeHtml(quoteMatch[1])) + '</p>');
+            continue;
+          }
+
+          const bulletMatch = rawLine.match(/^\s*[-*•]\s+(.+)$/);
+          if (bulletMatch) {
+            flushPara();
+            closeQuote();
+            if (listType !== 'ul') {
+              closeList();
+              htmlParts.push('<ul>');
+              listType = 'ul';
+            }
+            htmlParts.push('<li>' + formatInlineMarkdown(escapeHtml(bulletMatch[1])) + '</li>');
+            continue;
+          }
+
+          const numMatch = rawLine.match(/^\s*\d+\.\s+(.+)$/);
+          if (numMatch) {
+            flushPara();
+            closeQuote();
+            if (listType !== 'ol') {
+              closeList();
+              htmlParts.push('<ol>');
+              listType = 'ol';
+            }
+            htmlParts.push('<li>' + formatInlineMarkdown(escapeHtml(numMatch[1])) + '</li>');
+            continue;
+          }
+
+          closeList();
+          closeQuote();
+          paraLines.push(escapeHtml(rawLine));
+        }
+
+        flushPara();
+        closeList();
+        closeQuote();
+        return htmlParts.join('');
+      }
+
+      let isPreviewMode = false;
+      function setNotesPreview(preview) {
+        isPreviewMode = Boolean(preview);
+        const ta = document.getElementById('entry-notes');
+        const pv = document.getElementById('notes-preview');
+        const btn = document.getElementById('notes-preview-toggle');
+        if (isPreviewMode) {
+          const rendered = renderFormattedNotes(ta.value);
+          if (rendered) {
+            pv.innerHTML = rendered;
+            pv.classList.remove('is-empty');
+          } else {
+            pv.textContent = 'Nothing to preview yet.';
+            pv.classList.add('is-empty');
+          }
+          ta.hidden = true;
+          pv.hidden = false;
+          btn.textContent = 'Write';
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
         } else {
-          entries = [];
+          ta.hidden = false;
+          pv.hidden = true;
+          btn.textContent = 'Preview';
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-pressed', 'false');
         }
       }
 
-      function normalizeEntry(item) {
-        if (!item || typeof item !== 'object') return null;
-        const topic = String(item.topic ?? '').trim();
-        const date = String(item.date ?? '').trim();
-        const scripture = String(item.scripture ?? '').trim();
-        const notes = String(item.notes ?? '');
-        if (!topic && !scripture && !notes) return null;
-        return {
-          id: item.id ? String(item.id) : generateId(),
-          topic: topic || 'Untitled Study',
-          date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : getTodayISO(),
-          scripture: scripture || '',
-          notes,
-          isSample: Boolean(item.isSample),
-          createdAt: Number(item.createdAt) || Date.now()
-        };
+      function applyNoteFormat(fmt) {
+        if (isPreviewMode) setNotesPreview(false);
+        const ta = document.getElementById('entry-notes');
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const val = ta.value;
+        const selected = val.slice(start, end);
+
+        function wrapInline(prefix, suffix, placeholder) {
+          const content = selected || placeholder;
+          const next = val.slice(0, start) + prefix + content + suffix + val.slice(end);
+          ta.value = next;
+          ta.focus();
+          ta.setSelectionRange(start + prefix.length, start + prefix.length + content.length);
+        }
+
+        function prefixSelectedLines(makePrefix) {
+          const lineStart = val.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+          const lineEndRaw = val.indexOf('\n', end);
+          const lineEnd = lineEndRaw === -1 ? val.length : lineEndRaw;
+          const block = val.slice(lineStart, lineEnd);
+          const lines = block.split('\n');
+          const transformed = lines.map(function (line, idx) {
+            return makePrefix(line, idx);
+          }).join('\n');
+          ta.value = val.slice(0, lineStart) + transformed + val.slice(lineEnd);
+          ta.focus();
+          ta.setSelectionRange(lineStart, lineStart + transformed.length);
+        }
+
+        if (fmt === 'bold') {
+          wrapInline('**', '**', 'bold text');
+        } else if (fmt === 'italic') {
+          wrapInline('*', '*', 'italic text');
+        } else if (fmt === 'underline') {
+          wrapInline('__', '__', 'underlined text');
+        } else if (fmt === 'heading') {
+          prefixSelectedLines(function (line) {
+            const cleaned = line.replace(/^#{1,3}\s+/, '');
+            return '### ' + (cleaned || 'Subheading');
+          });
+        } else if (fmt === 'bullet') {
+          prefixSelectedLines(function (line) {
+            const cleaned = line.replace(/^\s*([-*•]|\d+\.)\s+/, '');
+            return '- ' + cleaned;
+          });
+        } else if (fmt === 'number') {
+          prefixSelectedLines(function (line, idx) {
+            const cleaned = line.replace(/^\s*([-*•]|\d+\.)\s+/, '');
+            return (idx + 1) + '. ' + cleaned;
+          });
+        } else if (fmt === 'quote') {
+          prefixSelectedLines(function (line) {
+            return line.startsWith('> ') ? line.slice(2) : '> ' + line;
+          });
+        } else if (fmt === 'divider') {
+          const before = val.slice(0, start);
+          const after = val.slice(end);
+          const lead = before && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
+          const trail = after && !after.startsWith('\n\n') ? (after.startsWith('\n') ? '\n' : '\n\n') : '\n\n';
+          const ins = lead + '---' + trail;
+          ta.value = before + ins + after;
+          const cursor = (before + ins).length;
+          ta.focus();
+          ta.setSelectionRange(cursor, cursor);
+        }
       }
 
-      // Theme
+      // Theme management
       function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const isDark = theme === 'dark';
-        els.themeIconSun.style.display = isDark ? 'block' : 'none';
-        els.themeIconMoon.style.display = isDark ? 'none' : 'block';
-        const themeColorMeta = document.getElementById('themeColorMeta');
-        if (themeColorMeta) {
-          themeColorMeta.setAttribute('content', isDark ? '#171411' : '#faf7f2');
-        }
-        const statusBarMeta = document.getElementById('statusBarStyleMeta');
-        if (statusBarMeta) {
-          statusBarMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
-        }
-        safeSet(THEME_KEY, theme);
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        const color = resolved === 'dark' ? '#171411' : '#faf7f2';
+        const dynamicMeta = document.getElementById('theme-color-dynamic');
+        if (dynamicMeta) dynamicMeta.setAttribute('content', color);
+        const iosStatus = document.getElementById('ios-status-bar-meta');
+        if (iosStatus) iosStatus.setAttribute('content', resolved === 'dark' ? 'black' : 'default');
+        document.getElementById('theme-icon-sun').style.display = resolved === 'dark' ? 'block' : 'none';
+        document.getElementById('theme-icon-moon').style.display = resolved === 'dark' ? 'none' : 'block';
+        safeSetItem(THEME_KEY, resolved);
       }
 
       function initTheme() {
-        const saved = safeGet(THEME_KEY);
+        const saved = safeGetItem(THEME_KEY);
         if (saved === 'dark' || saved === 'light') {
           applyTheme(saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          applyTheme('dark');
         } else {
-          applyTheme('light');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
         }
       }
 
-      // Filtering & Sorting
+      // Toast notifications
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type ? ' is-' + type : '');
+        el.textContent = message;
+        container.appendChild(el);
+        window.setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          window.setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 2800);
+      }
+
+      // Search & filter open/collapse
+      let isSearchOpen = false;
+      function setSearchOpen(open) {
+        isSearchOpen = Boolean(open);
+        const panel = document.getElementById('search-filter-panel');
+        const body = document.getElementById('search-filter-body');
+        const btn = document.getElementById('toggle-search-btn');
+        body.hidden = !isSearchOpen;
+        panel.classList.toggle('is-collapsed', !isSearchOpen);
+        btn.textContent = isSearchOpen ? 'Collapse' : 'Expand';
+        btn.setAttribute('aria-expanded', String(isSearchOpen));
+      }
+
+      function updateActiveFilterBadge() {
+        let count = 0;
+        if (document.getElementById('search-input').value.trim()) count++;
+        if (document.getElementById('filter-topic').value) count++;
+        if (document.getElementById('filter-from').value) count++;
+        if (document.getElementById('filter-to').value) count++;
+        const sortVal = document.getElementById('sort-order').value;
+        const badge = document.getElementById('active-filter-badge');
+        const clearBtn = document.getElementById('header-clear-filters-btn');
+        if (count > 0 || sortVal !== 'desc') {
+          badge.textContent = count > 0 ? count + ' active' : 'Sorted';
+          badge.hidden = false;
+          clearBtn.hidden = false;
+        } else {
+          badge.hidden = true;
+          clearBtn.hidden = true;
+        }
+      }
+
+      // Full-screen editor helpers
+      function clearValidationErrors() {
+        ['topic', 'date', 'scripture'].forEach(function (field) {
+          document.getElementById('entry-' + field).classList.remove('is-invalid');
+          document.getElementById('err-' + field).textContent = '';
+        });
+      }
+
+      function resetForm() {
+        document.getElementById('entry-id').value = '';
+        document.getElementById('entry-topic').value = '';
+        document.getElementById('entry-date').value = getTodayISO();
+        document.getElementById('entry-scripture').value = '';
+        document.getElementById('entry-notes').value = '';
+        setNotesPreview(false);
+        document.getElementById('form-heading').textContent = 'New Study';
+        document.getElementById('header-save-btn').textContent = 'Save Study';
+        clearValidationErrors();
+        render();
+      }
+
+      function openNewEntryEditor() {
+        returnToDetailId = null;
+        resetForm();
+        openModal('editor-modal');
+        window.setTimeout(function () {
+          document.getElementById('entry-topic').focus();
+        }, 80);
+      }
+
+      function startEditEntry(id, fromDetail) {
+        const entry = entries.find(function (e) { return e.id === id; });
+        if (!entry) return;
+        returnToDetailId = fromDetail ? id : null;
+        document.getElementById('entry-id').value = entry.id;
+        document.getElementById('entry-topic').value = entry.topic;
+        document.getElementById('entry-date').value = entry.date;
+        document.getElementById('entry-scripture').value = entry.scripture;
+        document.getElementById('entry-notes').value = entry.notes;
+        setNotesPreview(false);
+        document.getElementById('form-heading').textContent = 'Edit Study';
+        document.getElementById('header-save-btn').textContent = 'Update Study';
+        clearValidationErrors();
+        render();
+        openModal('editor-modal');
+        window.setTimeout(function () {
+          document.getElementById('entry-topic').focus();
+        }, 80);
+      }
+
+      function closeEditorAndReturn() {
+        const targetId = returnToDetailId;
+        returnToDetailId = null;
+        closeModal('editor-modal');
+        resetForm();
+        if (targetId && entries.some(function (e) { return e.id === targetId; })) {
+          openDetailModal(targetId);
+        }
+      }
+
+      // Filtering & sorting
       function getFilteredEntries() {
-        const q = els.searchInput.value.trim().toLowerCase();
-        const topicVal = els.topicFilter.value;
-        const from = els.dateFrom.value;
-        const to = els.dateTo.value;
-        const sort = els.sortSelect.value;
+        const query = document.getElementById('search-input').value.trim().toLowerCase();
+        const topicFilter = document.getElementById('filter-topic').value.trim().toLowerCase();
+        const fromDate = document.getElementById('filter-from').value;
+        const toDate = document.getElementById('filter-to').value;
+        const sortOrder = document.getElementById('sort-order').value;
 
-        return entries
-          .filter((entry) => {
-            if (topicVal && entry.topic.toLowerCase() !== topicVal.toLowerCase()) {
-              return false;
-            }
-            if (from && entry.date < from) {
-              return false;
-            }
-            if (to && entry.date > to) {
-              return false;
-            }
-            if (q) {
-              const haystack = `${entry.topic} ${entry.scripture} ${entry.notes}`.toLowerCase();
-              if (!haystack.includes(q)) return false;
-            }
-            return true;
-          })
-          .sort((a, b) => {
-            if (a.date !== b.date) {
-              return sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
-            }
-            return sort === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt;
-          });
+        const filtered = entries.filter(function (entry) {
+          if (topicFilter && entry.topic.toLowerCase() !== topicFilter) return false;
+          if (fromDate && entry.date < fromDate) return false;
+          if (toDate && entry.date > toDate) return false;
+          if (query) {
+            const haystack = (entry.topic + ' ' + entry.scripture + ' ' + entry.notes).toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          const cmp = a.date.localeCompare(b.date);
+          if (cmp !== 0) return sortOrder === 'asc' ? cmp : -cmp;
+          return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+        });
+
+        return filtered;
       }
 
-      function hasActiveFilters() {
-        return Boolean(
-          els.searchInput.value.trim() ||
-          els.topicFilter.value ||
-          els.dateFrom.value ||
-          els.dateTo.value
-        );
-      }
+      function updateStatsAndTopicOptions() {
+        document.getElementById('stat-total').textContent = String(entries.length);
 
-      function getUniqueTopics() {
-        const map = new Map();
-        entries.forEach((e) => {
-          const key = e.topic.trim().toLowerCase();
-          if (key && !map.has(key)) {
-            map.set(key, e.topic.trim());
+        const topicMap = new Map();
+        let mostRecent = '';
+
+        entries.forEach(function (entry) {
+          const key = entry.topic.trim().toLowerCase();
+          if (key && !topicMap.has(key)) {
+            topicMap.set(key, entry.topic.trim());
+          }
+          if (entry.date && entry.date > mostRecent) {
+            mostRecent = entry.date;
           }
         });
-        return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
-      }
 
-      // Render
-      function renderStats() {
-        els.statTotal.textContent = String(entries.length);
+        document.getElementById('stat-recent').textContent = mostRecent ? formatDisplayDate(mostRecent) : '—';
 
-        const uniqueTopics = getUniqueTopics();
-        els.statTopics.textContent = String(uniqueTopics.length);
-
-        if (entries.length === 0) {
-          els.statRecent.textContent = '—';
-        } else {
-          const latestDate = entries.reduce((max, e) => (e.date > max ? e.date : max), entries[0].date);
-          els.statRecent.textContent = formatDisplayDate(latestDate);
+        // Update topic filter select while preserving selection
+        const filterSelect = document.getElementById('filter-topic');
+        const prevValue = filterSelect.value;
+        const sortedTopics = Array.from(topicMap.entries()).sort(function (a, b) {
+          return a[1].localeCompare(b[1]);
+        });
+        filterSelect.innerHTML = '<option value="">All topics</option>' +
+          sortedTopics.map(function (pair) {
+            return '<option value="' + escapeHtml(pair[0]) + '">' + escapeHtml(pair[1]) + '</option>';
+          }).join('');
+        if (prevValue && topicMap.has(prevValue)) {
+          filterSelect.value = prevValue;
         }
 
-        // Update topic filter dropdown while preserving selection
-        const currentFilter = els.topicFilter.value;
-        els.topicFilter.innerHTML = '<option value="">All topics</option>' +
-          uniqueTopics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-        if (uniqueTopics.some((t) => t.toLowerCase() === currentFilter.toLowerCase())) {
-          const matched = uniqueTopics.find((t) => t.toLowerCase() === currentFilter.toLowerCase());
-          els.topicFilter.value = matched;
-        } else {
-          els.topicFilter.value = '';
-        }
+        // Update datalist suggestions
+        document.getElementById('topic-suggestions').innerHTML = sortedTopics.map(function (pair) {
+          return '<option value="' + escapeHtml(pair[1]) + '"></option>';
+        }).join('');
 
-        // Update topic datalist suggestions
-        els.topicSuggestions.innerHTML = uniqueTopics
-          .map((t) => `<option value="${escapeHtml(t)}"></option>`)
-          .join('');
-
-        // Sample banner
-        const hasSamples = entries.some((e) => e.isSample);
-        els.sampleBanner.style.display = hasSamples ? 'flex' : 'none';
-
-        // Print subtitle
-        els.printSubtitle.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} • Printed ${formatDisplayDate(getTodayISO())}`;
       }
 
-      function renderEntries() {
-        renderStats();
+      function render() {
+        updateStatsAndTopicOptions();
+        updateActiveFilterBadge();
+
         const filtered = getFilteredEntries();
-        const active = hasActiveFilters();
+        const editingId = document.getElementById('entry-id').value;
+        const listEl = document.getElementById('entries-list');
+        const printEl = document.getElementById('print-journal');
 
-        els.clearFiltersBtn.style.display = active ? 'inline-flex' : 'none';
-        if (entries.length === 0) {
-          els.resultsCount.textContent = '0 entries';
-        } else if (active) {
-          els.resultsCount.textContent = `Showing ${filtered.length} of ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
-        } else {
-          els.resultsCount.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
-        }
+        const metaEl = document.getElementById('results-meta');
+        metaEl.textContent = filtered.length === entries.length
+          ? 'Showing ' + entries.length + (entries.length === 1 ? ' entry' : ' entries')
+          : 'Showing ' + filtered.length + ' of ' + entries.length + ' entries';
 
-        if (entries.length === 0) {
-          els.entriesContainer.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-                  <path d="M12 7v5M9.5 9.5h5"/>
-                </svg>
-              </div>
-              <h2>No study entries yet</h2>
-              <p>Record your first Scripture reading, topic, and reflection to start building your personal Bible study journal.</p>
-              <button type="button" class="btn-primary" data-action="empty-add">Add Your First Study</button>
-            </div>
-          `;
-          return;
-        }
+        document.getElementById('print-subtitle').textContent =
+          filtered.length + (filtered.length === 1 ? ' study entry' : ' study entries') +
+          ' · Printed ' + formatDisplayDate(getTodayISO());
+
+        // Always keep print journal synced with full filtered details
+        printEl.innerHTML = filtered.map(function (entry) {
+          const notesHtml = entry.notes.trim()
+            ? '<div class="entry-notes rich-notes">' + renderFormattedNotes(entry.notes) + '</div>'
+            : '<div class="entry-notes is-empty">No study notes recorded.</div>';
+          return (
+            '<article class="entry-card">' +
+              '<div class="entry-top">' +
+                '<div class="entry-heading">' +
+                  '<div class="entry-meta-row">' +
+                    '<span class="entry-date">' + escapeHtml(formatDisplayDate(entry.date)) + '</span>' +
+                    '<span class="badge badge-scripture">' + escapeHtml(entry.scripture) + '</span>' +
+                    (entry.isSample ? '<span class="badge badge-sample">Sample</span>' : '') +
+                  '</div>' +
+                  '<h3 class="entry-topic">' + escapeHtml(entry.topic) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              notesHtml +
+            '</article>'
+          );
+        }).join('');
 
         if (filtered.length === 0) {
-          els.entriesContainer.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-              </div>
-              <h2>No matching studies</h2>
-              <p>Try adjusting your search term, topic selection, or date range.</p>
-              <button type="button" class="btn-secondary" data-action="empty-clear">Clear Filters</button>
-            </div>
-          `;
+          const hasFilters = Boolean(
+            document.getElementById('search-input').value.trim() ||
+            document.getElementById('filter-topic').value ||
+            document.getElementById('filter-from').value ||
+            document.getElementById('filter-to').value
+          );
+          if (entries.length === 0) {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<h3>Your study journal is empty</h3>' +
+              '<p>Record your first study above, or restore the sample entries to preview the layout.</p>' +
+              '<button type="button" class="btn btn-sm" id="restore-samples-btn">Load Sample Entries</button>' +
+              '</div>';
+            const restoreBtn = document.getElementById('restore-samples-btn');
+            if (restoreBtn) {
+              restoreBtn.addEventListener('click', function () {
+                entries = createSampleEntries();
+                saveEntries(true);
+                render();
+                showToast('Loaded 2 sample entries.', 'success');
+              });
+            }
+          } else if (hasFilters) {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<h3>No matching studies</h3>' +
+              '<p>Try clearing your search term, topic, or date range filters.</p>' +
+              '<button type="button" class="btn btn-sm" id="empty-reset-filters-btn">Reset Filters</button>' +
+              '</div>';
+            document.getElementById('empty-reset-filters-btn').addEventListener('click', clearFilters);
+          }
           return;
         }
 
-        els.entriesContainer.innerHTML = filtered.map((entry) => `
-          <article class="entry-card" data-id="${escapeHtml(entry.id)}">
-            <div class="entry-header">
-              <div class="entry-title-group">
-                <div class="entry-meta">
-                  <span class="entry-date">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="3" y="4" width="18" height="18" rx="2"/>
-                      <line x1="16" y1="2" x2="16" y2="6"/>
-                      <line x1="8" y1="2" x2="8" y2="6"/>
-                      <line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    ${escapeHtml(formatDisplayDate(entry.date))}
-                  </span>
-                  ${entry.scripture ? `
-                    <span class="scripture-pill">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                      </svg>
-                      ${escapeHtml(entry.scripture)}
-                    </span>
-                  ` : ''}
-                  ${entry.isSample ? '<span class="sample-pill">Sample</span>' : ''}
-                </div>
-                <h2 class="entry-topic">${escapeHtml(entry.topic)}</h2>
-              </div>
-              <div class="entry-actions">
-                <button type="button" class="btn-ghost btn-sm" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit ${escapeHtml(entry.topic)}" title="Edit">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                  </svg>
-                  Edit
-                </button>
-                <button type="button" class="btn-danger-ghost btn-sm" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Delete ${escapeHtml(entry.topic)}" title="Delete">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="3 6 5 6 21 6"/>
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                    <path d="M10 11v6M14 11v6"/>
-                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-                  </svg>
-                  Delete
-                </button>
-              </div>
-            </div>
-            <p class="entry-notes${entry.notes.trim() ? '' : ' empty-notes'}">${entry.notes.trim() ? escapeHtml(entry.notes) : 'No notes recorded.'}</p>
-          </article>
-        `).join('');
+        listEl.innerHTML = filtered.map(function (entry) {
+          const classes = ['topic-row'];
+          if (entry.isSample) classes.push('is-sample');
+          if (entry.id === editingId) classes.push('is-editing');
+
+          return (
+            '<button type="button" class="' + classes.join(' ') + '" data-action="view" data-id="' + escapeHtml(entry.id) + '">' +
+              '<span class="topic-row-title">' + escapeHtml(entry.topic) + '</span>' +
+              '<svg class="topic-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function clearFilters() {
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-topic').value = '';
+        document.getElementById('filter-from').value = '';
+        document.getElementById('filter-to').value = '';
+        document.getElementById('sort-order').value = 'desc';
+        render();
       }
 
       // Modals
-      function openEntryModal(entry = null) {
-        els.formError.classList.remove('visible');
-        els.formError.textContent = '';
+      function syncBodyScrollLock() {
+        const anyFullscreenOpen =
+          document.getElementById('detail-modal').classList.contains('is-open') ||
+          document.getElementById('editor-modal').classList.contains('is-open');
+        document.body.style.overflow = anyFullscreenOpen ? 'hidden' : '';
+      }
 
-        if (entry) {
-          els.entryModalTitle.textContent = 'Edit Study Entry';
-          els.saveEntryBtn.textContent = 'Update Study';
-          els.entryId.value = entry.id;
-          els.entryTopic.value = entry.topic;
-          els.entryDate.value = entry.date;
-          els.entryScripture.value = entry.scripture;
-          els.entryNotes.value = entry.notes;
-        } else {
-          els.entryModalTitle.textContent = 'Add Study Entry';
-          els.saveEntryBtn.textContent = 'Save Study';
-          els.entryId.value = '';
-          els.entryTopic.value = '';
-          els.entryDate.value = getTodayISO();
-          els.entryScripture.value = '';
-          els.entryNotes.value = '';
+      function openModal(id) {
+        document.getElementById(id).classList.add('is-open');
+        syncBodyScrollLock();
+        if (id === 'detail-modal') {
+          const bodyEl = document.getElementById('detail-scroll-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
+        } else if (id === 'editor-modal') {
+          const bodyEl = document.getElementById('editor-scroll-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
         }
-
-        els.entryModal.classList.add('open');
-        setTimeout(() => els.entryTopic.focus(), 40);
       }
 
-      function closeEntryModal() {
-        els.entryModal.classList.remove('open');
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('is-open');
+        syncBodyScrollLock();
       }
 
-      function openDeleteModal(id) {
-        const entry = entries.find((e) => e.id === id);
+      function openDetailModal(id) {
+        const entry = entries.find(function (e) { return e.id === id; });
+        if (!entry) return;
+        viewingEntryId = id;
+        document.getElementById('detail-modal-title').textContent = entry.topic;
+        document.getElementById('detail-date').textContent = formatDisplayDate(entry.date);
+        document.getElementById('detail-scripture').textContent = entry.scripture;
+        document.getElementById('detail-sample-badge').hidden = !entry.isSample;
+        const notesEl = document.getElementById('detail-notes');
+        if (entry.notes.trim()) {
+          notesEl.innerHTML = renderFormattedNotes(entry.notes);
+          notesEl.classList.remove('is-empty');
+        } else {
+          notesEl.textContent = 'No study notes recorded.';
+          notesEl.classList.add('is-empty');
+        }
+        openModal('detail-modal');
+      }
+
+      function requestDelete(id) {
+        const entry = entries.find(function (e) { return e.id === id; });
         if (!entry) return;
         pendingDeleteId = id;
-        els.deleteModalMessage.textContent = `This will permanently remove "${entry.topic}" (${formatDisplayDate(entry.date)}) from your tracker.`;
-        els.deleteModal.classList.add('open');
-        setTimeout(() => els.confirmDeleteBtn.focus(), 40);
-      }
-
-      function closeDeleteModal() {
-        pendingDeleteId = null;
-        els.deleteModal.classList.remove('open');
-      }
-
-      function openImportModal(parsedEntries) {
-        pendingImportEntries = parsedEntries;
-        els.importModalMessage.textContent = `Found ${parsedEntries.length} valid ${parsedEntries.length === 1 ? 'entry' : 'entries'} in your JSON backup. Would you like to merge them with your current studies or replace everything?`;
-        els.importModal.classList.add('open');
-      }
-
-      function closeImportModal() {
-        pendingImportEntries = null;
-        els.importModal.classList.remove('open');
-        els.importFileInput.value = '';
-      }
-
-      function closeDropdown() {
-        els.backupMenu.classList.remove('open');
-        els.backupMenuBtn.setAttribute('aria-expanded', 'false');
+        document.getElementById('delete-entry-label').textContent = '"' + entry.topic + '" (' + entry.scripture + ')';
+        openModal('delete-modal');
       }
 
       // Download helper
-      function triggerDownload(content, filename, mimeType) {
+      function triggerDownload(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1734,295 +2520,381 @@
         a.download = filename;
         document.body.appendChild(a);
         a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        window.setTimeout(function () {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 120);
       }
 
-      function csvEscape(value) {
-        const s = String(value ?? '');
-        if (/[",\n\r]/.test(s)) {
-          return `"${s.replace(/"/g, '""')}"`;
-        }
-        return s;
-      }
-
-      // Event Listeners
-      els.newEntryBtn.addEventListener('click', () => openEntryModal());
-      els.closeEntryModalBtn.addEventListener('click', closeEntryModal);
-      els.cancelEntryBtn.addEventListener('click', closeEntryModal);
-      els.entryModal.addEventListener('click', (e) => {
-        if (e.target === els.entryModal) closeEntryModal();
-      });
-
-      els.entryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const topic = els.entryTopic.value.trim();
-        const date = els.entryDate.value.trim();
-        const scripture = els.entryScripture.value.trim();
-        const notes = els.entryNotes.value.trim();
-        const id = els.entryId.value;
-
-        const missing = [];
-        if (!topic) missing.push('Topic');
-        if (!date) missing.push('Date');
-        if (!scripture) missing.push('Scripture');
-        if (!notes) missing.push('Notes');
-
-        if (missing.length > 0) {
-          els.formError.textContent = `Please fill in: ${missing.join(', ')}.`;
-          els.formError.classList.add('visible');
-          return;
-        }
-
-        if (id) {
-          const idx = entries.findIndex((item) => item.id === id);
-          if (idx !== -1) {
-            entries[idx] = {
-              ...entries[idx],
-              topic,
-              date,
-              scripture,
-              notes,
-              isSample: false
-            };
-            saveEntries();
-            renderEntries();
-            closeEntryModal();
-            showToast('Study entry updated.');
-            return;
-          }
-        }
-
-        entries.unshift({
-          id: generateId(),
-          topic,
-          date,
-          scripture,
-          notes,
-          isSample: false,
-          createdAt: Date.now()
-        });
-        saveEntries();
-        renderEntries();
-        closeEntryModal();
-        showToast('Study entry added.');
-      });
-
-      // Delegated card & empty state actions
-      els.entriesContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const action = btn.dataset.action;
-        const id = btn.dataset.id;
-
-        if (action === 'edit' && id) {
-          const entry = entries.find((item) => item.id === id);
-          if (entry) openEntryModal(entry);
-        } else if (action === 'delete' && id) {
-          openDeleteModal(id);
-        } else if (action === 'empty-add') {
-          openEntryModal();
-        } else if (action === 'empty-clear') {
-          clearAllFilters();
-        }
-      });
-
-      // Delete modal
-      els.closeDeleteModalBtn.addEventListener('click', closeDeleteModal);
-      els.cancelDeleteBtn.addEventListener('click', closeDeleteModal);
-      els.deleteModal.addEventListener('click', (e) => {
-        if (e.target === els.deleteModal) closeDeleteModal();
-      });
-      els.confirmDeleteBtn.addEventListener('click', () => {
-        if (!pendingDeleteId) return;
-        entries = entries.filter((e) => e.id !== pendingDeleteId);
-        saveEntries();
-        renderEntries();
-        closeDeleteModal();
-        showToast('Study entry deleted.');
-      });
-
-      // Remove sample entries
-      els.removeSamplesBtn.addEventListener('click', () => {
-        entries = entries.filter((e) => !e.isSample);
-        saveEntries();
-        renderEntries();
-        showToast('Sample entries removed.');
-      });
-
-      // Filters
-      function clearAllFilters() {
-        els.searchInput.value = '';
-        els.topicFilter.value = '';
-        els.dateFrom.value = '';
-        els.dateTo.value = '';
-        renderEntries();
-      }
-
-      els.searchInput.addEventListener('input', renderEntries);
-      els.topicFilter.addEventListener('change', renderEntries);
-      els.dateFrom.addEventListener('change', renderEntries);
-      els.dateTo.addEventListener('change', renderEntries);
-      els.sortSelect.addEventListener('change', renderEntries);
-      els.clearFiltersBtn.addEventListener('click', clearAllFilters);
-
-      // Theme toggle
-      els.themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'light';
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-      });
-
-      // Backup menu
-      els.backupMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = els.backupMenu.classList.toggle('open');
-        els.backupMenuBtn.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.menu-wrap')) {
-          closeDropdown();
-        }
-      });
-
-      // Export JSON
-      els.exportJsonBtn.addEventListener('click', () => {
-        closeDropdown();
+      function exportJSON() {
         const payload = {
           app: 'Bible Study Tracker',
           version: 1,
           exportedAt: new Date().toISOString(),
-          entries: entries.map(({ id, topic, date, scripture, notes, createdAt }) => ({
-            id,
-            topic,
-            date,
-            scripture,
-            notes,
-            createdAt
-          }))
+          entries: entries
         };
         triggerDownload(
+          'bible-study-journal-' + getTodayISO() + '.json',
           JSON.stringify(payload, null, 2),
-          `bible-study-backup-${getTodayISO()}.json`,
           'application/json;charset=utf-8'
         );
-        showToast(`Exported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} to JSON.`);
-      });
+        showToast('Exported ' + entries.length + ' entries as JSON.', 'success');
+      }
 
-      // Import JSON
-      els.importJsonBtn.addEventListener('click', () => {
-        closeDropdown();
-        els.importFileInput.click();
-      });
+      function csvEscape(value) {
+        const s = String(value == null ? '' : value);
+        if (/[",\n\r]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
 
-      els.importFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            const rawList = Array.isArray(parsed)
-              ? parsed
-              : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
-            if (!rawList) {
-              showToast('Could not read JSON: expected an array of study entries.');
-              els.importFileInput.value = '';
-              return;
-            }
-            const normalized = rawList.map(normalizeEntry).filter(Boolean);
-            if (normalized.length === 0) {
-              showToast('No valid study entries found in that file.');
-              els.importFileInput.value = '';
-              return;
-            }
-            openImportModal(normalized);
-          } catch (err) {
-            showToast('Invalid JSON file. Please select a valid backup.');
-            els.importFileInput.value = '';
-          }
-        };
-        reader.onerror = () => {
-          showToast('Failed to read the selected file.');
-          els.importFileInput.value = '';
-        };
-        reader.readAsText(file);
-      });
-
-      els.closeImportModalBtn.addEventListener('click', closeImportModal);
-      els.cancelImportBtn.addEventListener('click', closeImportModal);
-      els.importModal.addEventListener('click', (e) => {
-        if (e.target === els.importModal) closeImportModal();
-      });
-
-      els.importMergeBtn.addEventListener('click', () => {
-        if (!pendingImportEntries) return;
-        const existingIds = new Set(entries.map((e) => e.id));
-        let added = 0;
-        pendingImportEntries.forEach((item) => {
-          if (!existingIds.has(item.id)) {
-            entries.push({ ...item, isSample: false });
-            existingIds.add(item.id);
-            added++;
-          }
+      function exportCSV() {
+        const rows = [['Date', 'Topic', 'Scripture', 'Notes', 'Sample']];
+        const sorted = entries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+        sorted.forEach(function (e) {
+          rows.push([e.date, e.topic, e.scripture, e.notes, e.isSample ? 'Yes' : 'No']);
         });
-        saveEntries();
-        renderEntries();
-        closeImportModal();
-        showToast(`Merged ${added} new ${added === 1 ? 'entry' : 'entries'}.`);
-      });
-
-      els.importReplaceBtn.addEventListener('click', () => {
-        if (!pendingImportEntries) return;
-        entries = pendingImportEntries.map((item) => ({ ...item, isSample: false }));
-        saveEntries();
-        renderEntries();
-        closeImportModal();
-        showToast(`Imported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`);
-      });
-
-      // Export CSV
-      els.exportCsvBtn.addEventListener('click', () => {
-        closeDropdown();
-        const header = ['Date', 'Topic', 'Scripture', 'Notes'];
-        const rows = entries.map((e) => [
-          csvEscape(e.date),
-          csvEscape(e.topic),
-          csvEscape(e.scripture),
-          csvEscape(e.notes)
-        ].join(','));
-        const csv = [header.join(','), ...rows].join('\r\n');
+        const csv = '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
         triggerDownload(
+          'bible-study-journal-' + getTodayISO() + '.csv',
           csv,
-          `bible-study-entries-${getTodayISO()}.csv`,
           'text/csv;charset=utf-8'
         );
-        showToast(`Exported ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} to CSV.`);
-      });
+        showToast('Exported ' + entries.length + ' entries as CSV.', 'success');
+      }
 
-      // Print
-      els.printBtn.addEventListener('click', () => {
-        closeDropdown();
-        window.print();
-      });
-
-      // Keyboard shortcuts
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (els.entryModal.classList.contains('open')) closeEntryModal();
-          else if (els.deleteModal.classList.contains('open')) closeDeleteModal();
-          else if (els.importModal.classList.contains('open')) closeImportModal();
-          else closeDropdown();
-        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          els.searchInput.focus();
+      function performImport() {
+        const errEl = document.getElementById('import-error');
+        errEl.textContent = '';
+        const text = document.getElementById('import-textarea').value.trim();
+        if (!text) {
+          errEl.textContent = 'Select a JSON file or paste JSON content first.';
+          return;
         }
-      });
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (err) {
+          errEl.textContent = 'Invalid JSON format. Please check the file or pasted text.';
+          return;
+        }
+        const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+        if (!list) {
+          errEl.textContent = 'JSON must be an array of study entries or an exported tracker file.';
+          return;
+        }
+        const normalized = list.map(normalizeEntry).filter(Boolean);
+        if (normalized.length === 0) {
+          errEl.textContent = 'No valid study entries were found in that JSON.';
+          return;
+        }
+
+        const mode = document.querySelector('input[name="import-mode"]:checked').value;
+        if (mode === 'replace') {
+          entries = normalized;
+          showToast('Replaced journal with ' + normalized.length + ' imported entries.', 'success');
+        } else {
+          const existingIds = new Set(entries.map(function (e) { return e.id; }));
+          const existingFingerprints = new Set(entries.map(function (e) {
+            return (e.date + '|' + e.topic.toLowerCase() + '|' + e.scripture.toLowerCase());
+          }));
+          let added = 0;
+          normalized.forEach(function (item) {
+            const fp = item.date + '|' + item.topic.toLowerCase() + '|' + item.scripture.toLowerCase();
+            if (!existingIds.has(item.id) && !existingFingerprints.has(fp)) {
+              entries.push(item);
+              existingIds.add(item.id);
+              existingFingerprints.add(fp);
+              added++;
+            }
+          });
+          showToast('Merged ' + added + ' new ' + (added === 1 ? 'entry' : 'entries') + ' (' + (normalized.length - added) + ' duplicates skipped).', 'success');
+        }
+
+        saveEntries(true);
+        resetForm();
+        closeModal('import-modal');
+        document.getElementById('import-file-input').value = '';
+        document.getElementById('import-textarea').value = '';
+      }
+
+      // Bind events
+      function bindEvents() {
+        document.getElementById('theme-toggle-btn').addEventListener('click', function () {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        document.getElementById('new-entry-btn').addEventListener('click', openNewEntryEditor);
+
+        document.getElementById('study-form-header').addEventListener('click', function (e) {
+          if (e.target.closest('#toggle-form-btn')) return;
+          openNewEntryEditor();
+        });
+
+        document.getElementById('toggle-form-btn').addEventListener('click', openNewEntryEditor);
+
+        document.getElementById('editor-cancel-btn').addEventListener('click', closeEditorAndReturn);
+
+        document.getElementById('header-save-btn').addEventListener('click', function () {
+          const form = document.getElementById('study-form');
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        });
+
+        // Notes formatting toolbar
+        document.querySelectorAll('.fmt-btn[data-fmt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyNoteFormat(btn.getAttribute('data-fmt'));
+          });
+        });
+
+        document.getElementById('notes-preview-toggle').addEventListener('click', function () {
+          setNotesPreview(!isPreviewMode);
+        });
+
+        document.getElementById('entry-notes').addEventListener('keydown', function (e) {
+          if (e.ctrlKey || e.metaKey) {
+            const key = e.key.toLowerCase();
+            if (key === 'b') {
+              e.preventDefault();
+              applyNoteFormat('bold');
+            } else if (key === 'i') {
+              e.preventDefault();
+              applyNoteFormat('italic');
+            } else if (key === 'u') {
+              e.preventDefault();
+              applyNoteFormat('underline');
+            }
+          }
+        });
+        document.getElementById('reset-form-btn').addEventListener('click', resetForm);
+
+        document.getElementById('study-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          clearValidationErrors();
+
+          const topicEl = document.getElementById('entry-topic');
+          const dateEl = document.getElementById('entry-date');
+          const scriptureEl = document.getElementById('entry-scripture');
+          const notesEl = document.getElementById('entry-notes');
+
+          const topic = topicEl.value.trim();
+          const date = dateEl.value;
+          const scripture = scriptureEl.value.trim();
+          const notes = notesEl.value;
+
+          let valid = true;
+          if (!topic) {
+            topicEl.classList.add('is-invalid');
+            document.getElementById('err-topic').textContent = 'Enter a study topic.';
+            valid = false;
+          }
+          if (!date) {
+            dateEl.classList.add('is-invalid');
+            document.getElementById('err-date').textContent = 'Choose a date.';
+            valid = false;
+          }
+          if (!scripture) {
+            scriptureEl.classList.add('is-invalid');
+            document.getElementById('err-scripture').textContent = 'Enter at least one scripture reference.';
+            valid = false;
+          }
+          if (!valid) return;
+
+          const editingId = document.getElementById('entry-id').value;
+          const nowIso = new Date().toISOString();
+
+          if (editingId) {
+            const idx = entries.findIndex(function (item) { return item.id === editingId; });
+            if (idx !== -1) {
+              const wasSample = entries[idx].isSample;
+              entries[idx] = {
+                id: editingId,
+                topic: topic,
+                date: date,
+                scripture: scripture,
+                notes: notes,
+                isSample: false,
+                createdAt: entries[idx].createdAt,
+                updatedAt: nowIso
+              };
+              saveEntries(true);
+              const backTo = returnToDetailId || editingId;
+              const returnFromDetail = Boolean(returnToDetailId);
+              returnToDetailId = null;
+              closeModal('editor-modal');
+              resetForm();
+              if (returnFromDetail) {
+                openDetailModal(backTo);
+              }
+              showToast(wasSample ? 'Sample updated and saved as your study entry.' : 'Study entry updated.', 'success');
+              return;
+            }
+          }
+
+          entries.push({
+            id: generateId(),
+            topic: topic,
+            date: date,
+            scripture: scripture,
+            notes: notes,
+            isSample: false,
+            createdAt: nowIso,
+            updatedAt: nowIso
+          });
+          saveEntries(true);
+          returnToDetailId = null;
+          closeModal('editor-modal');
+          resetForm();
+          showToast('Study entry saved.', 'success');
+        });
+
+        // Delegate click on compact topic list rows
+        document.getElementById('entries-list').addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-action="view"]');
+          if (!btn) return;
+          openDetailModal(btn.getAttribute('data-id'));
+        });
+
+        // Detail modal Edit & Delete actions
+        document.getElementById('detail-edit-btn').addEventListener('click', function () {
+          if (!viewingEntryId) return;
+          const id = viewingEntryId;
+          closeModal('detail-modal');
+          startEditEntry(id, true);
+        });
+
+        document.getElementById('detail-delete-btn').addEventListener('click', function () {
+          if (!viewingEntryId) return;
+          const id = viewingEntryId;
+          closeModal('detail-modal');
+          requestDelete(id);
+        });
+
+        // Search & filter listeners
+        ['search-input', 'filter-topic', 'filter-from', 'filter-to', 'sort-order'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', render);
+          document.getElementById(id).addEventListener('change', render);
+        });
+        document.getElementById('clear-filters-btn').addEventListener('click', clearFilters);
+        document.getElementById('header-clear-filters-btn').addEventListener('click', function (e) {
+          e.stopPropagation();
+          clearFilters();
+        });
+        document.getElementById('search-filter-header').addEventListener('click', function (e) {
+          if (e.target.closest('#toggle-search-btn') || e.target.closest('#header-clear-filters-btn')) return;
+          setSearchOpen(!isSearchOpen);
+          if (isSearchOpen) {
+            window.setTimeout(function () {
+              document.getElementById('search-input').focus();
+            }, 60);
+          }
+        });
+        document.getElementById('toggle-search-btn').addEventListener('click', function () {
+          setSearchOpen(!isSearchOpen);
+          if (isSearchOpen) {
+            window.setTimeout(function () {
+              document.getElementById('search-input').focus();
+            }, 60);
+          }
+        });
+
+        // Utility buttons
+        document.getElementById('export-json-btn').addEventListener('click', exportJSON);
+        document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+        document.getElementById('print-btn').addEventListener('click', function () {
+          window.print();
+        });
+        document.getElementById('import-json-btn').addEventListener('click', function () {
+          document.getElementById('import-error').textContent = '';
+          openModal('import-modal');
+        });
+
+        document.getElementById('import-file-input').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            document.getElementById('import-textarea').value = String(reader.result || '');
+            document.getElementById('import-error').textContent = '';
+          };
+          reader.onerror = function () {
+            document.getElementById('import-error').textContent = 'Could not read that file.';
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('confirm-import-btn').addEventListener('click', performImport);
+
+        // Delete confirm
+        document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+          if (!pendingDeleteId) return;
+          const removedId = pendingDeleteId;
+          pendingDeleteId = null;
+          entries = entries.filter(function (e) { return e.id !== removedId; });
+          if (document.getElementById('entry-id').value === removedId) {
+            resetForm();
+          }
+          saveEntries(true);
+          closeModal('delete-modal');
+          render();
+          showToast('Study entry deleted.');
+        });
+
+        // Close modal buttons & backdrop click
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+          backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) backdrop.classList.remove('is-open');
+          });
+        });
+
+        // Keyboard shortcuts: Ctrl+K / Cmd+K focuses search; Escape closes modals or blurs search
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            setSearchOpen(true);
+            const searchInput = document.getElementById('search-input');
+            document.getElementById('search-filter-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            window.setTimeout(function () {
+              searchInput.focus();
+              searchInput.select();
+            }, 40);
+          } else if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.is-open').forEach(function (m) {
+              closeModal(m.id);
+            });
+            const searchInput = document.getElementById('search-input');
+            if (document.activeElement === searchInput && searchInput.value) {
+              searchInput.value = '';
+              render();
+            }
+          }
+        });
+
+        // Mac-friendly shortcut hint
+        if (navigator.platform && /Mac|iPhone|iPad/i.test(navigator.platform)) {
+          document.getElementById('kbd-hint').textContent = '⌘K';
+        }
+      }
 
       // Initialize
       initTheme();
+      setSearchOpen(false);
+      document.getElementById('entry-date').value = getTodayISO();
       loadEntries();
-      renderEntries();
+      bindEvents();
+      render();
     })();
   </script>
 </body>
