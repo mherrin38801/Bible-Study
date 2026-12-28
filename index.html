@@ -1822,6 +1822,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h4"/><path d="M14 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h4"/></svg>
                     </button>
                     <button type="button" class="fmt-btn" data-fmt="divider" title="Horizontal divider" aria-label="Insert divider">―</button>
+                    <span class="fmt-sep" aria-hidden="true"></span>
+                    <button type="button" class="fmt-btn" id="notes-link-btn" title="Insert or edit web link" aria-label="Insert or edit web link">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </button>
                   </div>
                   <div class="fmt-group">
                     <button type="button" class="fmt-btn" id="notes-preview-toggle" title="Toggle formatted preview" aria-pressed="false">Preview</button>
@@ -1837,6 +1841,36 @@
               <button type="button" class="btn btn-ghost btn-sm" id="reset-form-btn">Clear Form</button>
             </div>
           </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insert / Edit Web Link Modal -->
+  <div class="modal-backdrop" id="link-modal" role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="link-modal-title">Insert Web Link</h2>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal="link-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="link-desc-input">Description (link text)</label>
+          <input type="text" id="link-desc-input" class="input" placeholder="e.g., Psalm 23 Commentary">
+        </div>
+        <div class="field">
+          <label for="link-url-input">Web Link (URL) <span class="req">*</span></label>
+          <input type="text" id="link-url-input" class="input" placeholder="https://example.com or www.example.com" inputmode="url" autocomplete="off">
+        </div>
+        <div class="field-error" id="link-error"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between">
+        <div>
+          <button type="button" class="btn btn-sm btn-danger" id="remove-link-btn" hidden>Remove Link</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-sm" data-close-modal="link-modal">Cancel</button>
+          <button type="button" class="btn btn-sm btn-primary" id="confirm-link-btn">Insert Link</button>
         </div>
       </div>
     </div>
@@ -1958,6 +1992,7 @@
       let pendingDeleteId = null;
       let viewingEntryId = null;
       let returnToDetailId = null;
+      let pendingLinkContext = null;
 
       // Safe localStorage wrappers
       function safeGetItem(key) {
@@ -2304,6 +2339,174 @@
           btn.classList.remove('is-active');
           btn.setAttribute('aria-pressed', 'false');
         }
+      }
+
+      function sanitizeLinkUrlInput(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return { ok: false, error: 'Enter a web link URL.' };
+        if (/^www\./i.test(trimmed)) {
+          return { ok: true, url: 'https://' + trimmed };
+        }
+        if (/^https?:\/\//i.test(trimmed)) {
+          try {
+            const u = new URL(trimmed);
+            if (u.protocol === 'http:' || u.protocol === 'https:') {
+              return { ok: true, url: trimmed };
+            }
+          } catch (err) {
+            return { ok: false, error: 'Enter a valid http:// or https:// URL.' };
+          }
+        }
+        if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+          return { ok: false, error: 'Only http:// and https:// web links are allowed.' };
+        }
+        return { ok: false, error: 'URL must start with https://, http://, or www.' };
+      }
+
+      function findLinkContext(val, selStart, selEnd) {
+        // 1. Check Markdown links [label](url) overlapping cursor or selection
+        const mdRe = /\[([^\]\n]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)/gi;
+        let m;
+        while ((m = mdRe.exec(val)) !== null) {
+          const start = m.index;
+          const end = start + m[0].length;
+          const overlaps = (selStart === selEnd)
+            ? (selStart >= start && selStart <= end)
+            : (selStart < end && selEnd > start);
+          if (overlaps) {
+            return {
+              kind: 'markdown',
+              start: start,
+              end: end,
+              desc: m[1],
+              url: m[2]
+            };
+          }
+        }
+
+        // 2. Check bare URLs overlapping cursor or selection
+        const urlRe = /(^|[\s([{"'`>])((?:https?:\/\/|www\.)[^\s<]+)/gi;
+        while ((m = urlRe.exec(val)) !== null) {
+          const prefixLen = m[1].length;
+          const rawStart = m.index + prefixLen;
+          const split = splitTrailingUrlPunct(m[2]);
+          const rawEnd = rawStart + split.url.length;
+          if (split.url.length < 5) continue;
+          const overlaps = (selStart === selEnd)
+            ? (selStart >= rawStart && selStart <= rawEnd)
+            : (selStart < rawEnd && selEnd > rawStart);
+          if (overlaps) {
+            return {
+              kind: 'bare',
+              start: rawStart,
+              end: rawEnd,
+              desc: '',
+              url: split.url
+            };
+          }
+        }
+
+        // 3. Plain text selected -> pre-fill as Description
+        if (selEnd > selStart) {
+          return {
+            kind: 'selection',
+            start: selStart,
+            end: selEnd,
+            desc: val.slice(selStart, selEnd),
+            url: ''
+          };
+        }
+
+        // 4. Empty cursor -> blank new link
+        return {
+          kind: 'empty',
+          start: selStart,
+          end: selEnd,
+          desc: '',
+          url: ''
+        };
+      }
+
+      function openLinkModal() {
+        closeFormatPopovers();
+        if (isPreviewMode) setNotesPreview(false);
+        const ta = document.getElementById('entry-notes');
+        const ctx = findLinkContext(ta.value, ta.selectionStart || 0, ta.selectionEnd || 0);
+        pendingLinkContext = ctx;
+
+        const titleEl = document.getElementById('link-modal-title');
+        const descEl = document.getElementById('link-desc-input');
+        const urlEl = document.getElementById('link-url-input');
+        const errEl = document.getElementById('link-error');
+        const removeBtn = document.getElementById('remove-link-btn');
+        const confirmBtn = document.getElementById('confirm-link-btn');
+
+        errEl.textContent = '';
+        descEl.value = ctx.desc || '';
+        urlEl.value = ctx.url || '';
+
+        if (ctx.kind === 'markdown') {
+          titleEl.textContent = 'Edit Web Link';
+          confirmBtn.textContent = 'Save Link';
+          removeBtn.hidden = false;
+        } else if (ctx.kind === 'bare') {
+          titleEl.textContent = 'Add Link Description';
+          confirmBtn.textContent = 'Save Link';
+          removeBtn.hidden = true;
+        } else {
+          titleEl.textContent = 'Insert Web Link';
+          confirmBtn.textContent = 'Insert Link';
+          removeBtn.hidden = true;
+        }
+
+        openModal('link-modal');
+        window.setTimeout(function () {
+          if (ctx.kind === 'selection') {
+            urlEl.focus();
+          } else {
+            descEl.focus();
+            if (ctx.kind === 'markdown') descEl.select();
+          }
+        }, 40);
+      }
+
+      function applyLinkModalSave() {
+        if (!pendingLinkContext) return;
+        const errEl = document.getElementById('link-error');
+        const descRaw = document.getElementById('link-desc-input').value.trim();
+        const urlRaw = document.getElementById('link-url-input').value.trim();
+
+        const check = sanitizeLinkUrlInput(urlRaw);
+        if (!check.ok) {
+          errEl.textContent = check.error;
+          document.getElementById('link-url-input').focus();
+          return;
+        }
+
+        const safeDesc = descRaw.replace(/\]/g, '').replace(/\[/g, '').trim();
+        const replacement = safeDesc ? '[' + safeDesc + '](' + check.url + ')' : check.url;
+
+        const ta = document.getElementById('entry-notes');
+        const ctx = pendingLinkContext;
+        ta.value = ta.value.slice(0, ctx.start) + replacement + ta.value.slice(ctx.end);
+        const caret = ctx.start + replacement.length;
+        pendingLinkContext = null;
+        closeModal('link-modal');
+        ta.focus();
+        ta.setSelectionRange(caret, caret);
+      }
+
+      function removeMarkdownLink() {
+        if (!pendingLinkContext || pendingLinkContext.kind !== 'markdown') return;
+        const ta = document.getElementById('entry-notes');
+        const ctx = pendingLinkContext;
+        const plain = ctx.desc;
+        ta.value = ta.value.slice(0, ctx.start) + plain + ta.value.slice(ctx.end);
+        const caret = ctx.start + plain.length;
+        pendingLinkContext = null;
+        closeModal('link-modal');
+        ta.focus();
+        ta.setSelectionRange(caret, caret);
       }
 
       function closeFormatPopovers() {
@@ -2951,6 +3154,19 @@
           if (!e.target.closest('.fmt-dropdown')) {
             closeFormatPopovers();
           }
+        });
+
+        document.getElementById('notes-link-btn').addEventListener('click', openLinkModal);
+        document.getElementById('confirm-link-btn').addEventListener('click', applyLinkModalSave);
+        document.getElementById('remove-link-btn').addEventListener('click', removeMarkdownLink);
+
+        ['link-desc-input', 'link-url-input'].forEach(function (id) {
+          document.getElementById(id).addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              applyLinkModalSave();
+            }
+          });
         });
 
         document.getElementById('notes-preview-toggle').addEventListener('click', function () {
