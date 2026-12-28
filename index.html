@@ -999,12 +999,14 @@
       max-width: none;
       height: 100dvh;
       max-height: none;
+      min-height: 0;
       border: none;
       border-radius: 0;
       box-shadow: none;
       background: var(--bg);
       display: flex;
       flex-direction: column;
+      overflow: visible;
     }
 
     .modal-fullscreen .modal-header {
@@ -1038,11 +1040,19 @@
     }
 
     .modal-fullscreen .modal-body {
-      flex: 1 1 auto;
+      flex: 1 1 0;
+      min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior-y: contain;
       display: block;
-      padding: 24px calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+      padding: 24px calc(20px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+    }
+
+    #editor-scroll-body.is-notes-focus-active {
+      overflow: visible !important;
+      -webkit-overflow-scrolling: auto !important;
     }
 
     .editor-content {
@@ -1056,6 +1066,7 @@
 
     #study-form {
       flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1063,12 +1074,14 @@
 
     .editor-notes-field {
       flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
     }
 
     .editor-notes-field .notes-editor {
       flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
     }
@@ -1076,7 +1089,10 @@
     .editor-notes-field .notes-editor .textarea,
     .editor-notes-field .notes-preview {
       flex: 1 1 auto;
-      min-height: 360px;
+      min-height: 340px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
 
     .editor-footer-meta {
@@ -1086,6 +1102,71 @@
       gap: 12px;
       flex-wrap: wrap;
       padding-top: 2px;
+    }
+
+    /* Distraction-Free Full-Screen Notes Focus Write Mode */
+    .notes-editor.is-notes-focus {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 80 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      min-height: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: var(--bg) !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+
+    .notes-editor.is-notes-focus .notes-toolbar {
+      position: relative !important;
+      z-index: 5 !important;
+      flex: 0 0 auto !important;
+      border-radius: 0 !important;
+      border-bottom: 1px solid var(--border) !important;
+      background: var(--bg) !important;
+      padding: calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left)) !important;
+    }
+
+    .editor-notes-field .notes-editor.is-notes-focus .textarea,
+    .editor-notes-field .notes-editor.is-notes-focus .notes-preview,
+    .notes-editor.is-notes-focus .textarea,
+    .notes-editor.is-notes-focus .notes-preview {
+      width: 100% !important;
+      max-width: 780px !important;
+      margin: 0 auto !important;
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      resize: none !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      overscroll-behavior-y: contain !important;
+      font-size: 1.06rem !important;
+      line-height: 1.78 !important;
+      padding: 24px calc(20px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)) !important;
+    }
+
+    #notes-focus-toggle.is-done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffdf9;
+      padding: 0 11px;
+    }
+
+    html[data-theme="dark"] #notes-focus-toggle.is-done {
+      color: #171411;
+    }
+
+    #notes-focus-toggle.is-done:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .detail-content {
@@ -1771,7 +1852,7 @@
 
             <div class="field editor-notes-field">
               <label for="entry-notes">Notes</label>
-              <div class="notes-editor">
+              <div class="notes-editor" id="notes-editor">
                 <div class="notes-toolbar" role="toolbar" aria-label="Notes formatting tools">
                   <div class="fmt-group">
                     <button type="button" class="fmt-btn" data-fmt="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
@@ -1829,6 +1910,10 @@
                   </div>
                   <div class="fmt-group">
                     <button type="button" class="fmt-btn" id="notes-preview-toggle" title="Toggle formatted preview" aria-pressed="false">Preview</button>
+                    <button type="button" class="fmt-btn" id="notes-focus-toggle" title="Distraction-free full-screen writing" aria-pressed="false" aria-label="Full screen Notes focus mode">
+                      <svg id="notes-focus-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      <span id="notes-focus-label">Focus</span>
+                    </button>
                   </div>
                 </div>
                 <textarea id="entry-notes" class="textarea" rows="14" placeholder="Observations, cross-references, questions, and takeaways… (supports **bold**, *italic*, __underline__, lists, and > quotes)"></textarea>
@@ -2312,6 +2397,35 @@
         return htmlParts.join('');
       }
 
+      let isNotesFocusMode = false;
+      function setNotesFocusMode(active) {
+        isNotesFocusMode = Boolean(active);
+        const box = document.getElementById('notes-editor');
+        const btn = document.getElementById('notes-focus-toggle');
+        const label = document.getElementById('notes-focus-label');
+        const icon = document.getElementById('notes-focus-icon-expand');
+        const ta = document.getElementById('entry-notes');
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+
+        box.classList.toggle('is-notes-focus', isNotesFocusMode);
+        const scrollBody = document.getElementById('editor-scroll-body');
+        if (scrollBody) scrollBody.classList.toggle('is-notes-focus-active', isNotesFocusMode);
+        btn.classList.toggle('is-done', isNotesFocusMode);
+        btn.setAttribute('aria-pressed', String(isNotesFocusMode));
+        btn.setAttribute('title', isNotesFocusMode ? 'Exit full screen (Esc)' : 'Distraction-free full-screen writing');
+        label.textContent = isNotesFocusMode ? 'Done' : 'Focus';
+        if (icon) icon.style.display = isNotesFocusMode ? 'none' : 'block';
+        closeFormatPopovers();
+
+        if (!isPreviewMode && document.getElementById('editor-modal').classList.contains('is-open')) {
+          ta.focus({ preventScroll: true });
+          if (typeof start === 'number' && typeof end === 'number') {
+            ta.setSelectionRange(start, end);
+          }
+        }
+      }
+
       let isPreviewMode = false;
       function setNotesPreview(preview) {
         isPreviewMode = Boolean(preview);
@@ -2702,6 +2816,7 @@
         document.getElementById('entry-date').value = getTodayISO();
         document.getElementById('entry-scripture').value = '';
         document.getElementById('entry-notes').value = '';
+        setNotesFocusMode(false);
         closeFormatPopovers();
         setNotesPreview(false);
         document.getElementById('form-heading').textContent = 'New Study';
@@ -2935,6 +3050,9 @@
       }
 
       function closeModal(id) {
+        if (id === 'editor-modal' && isNotesFocusMode) {
+          setNotesFocusMode(false);
+        }
         document.getElementById(id).classList.remove('is-open');
         syncBodyScrollLock();
       }
@@ -3169,6 +3287,10 @@
           });
         });
 
+        document.getElementById('notes-focus-toggle').addEventListener('click', function () {
+          setNotesFocusMode(!isNotesFocusMode);
+        });
+
         document.getElementById('notes-preview-toggle').addEventListener('click', function () {
           closeFormatPopovers();
           setNotesPreview(!isPreviewMode);
@@ -3392,6 +3514,18 @@
             const hp = document.getElementById('highlight-popover');
             if ((cp && !cp.hidden) || (hp && !hp.hidden)) {
               closeFormatPopovers();
+              return;
+            }
+            const topModals = ['link-modal', 'delete-modal', 'import-modal'];
+            for (let i = 0; i < topModals.length; i++) {
+              const tm = document.getElementById(topModals[i]);
+              if (tm && tm.classList.contains('is-open')) {
+                closeModal(topModals[i]);
+                return;
+              }
+            }
+            if (isNotesFocusMode) {
+              setNotesFocusMode(false);
               return;
             }
             document.querySelectorAll('.modal-backdrop.is-open').forEach(function (m) {
