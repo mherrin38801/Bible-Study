@@ -476,7 +476,8 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--bg);
-      overflow: hidden;
+      overflow: visible;
+      position: relative;
       transition: border-color 0.15s ease;
     }
 
@@ -498,6 +499,7 @@
       padding: 6px 8px;
       background: color-mix(in srgb, var(--surface-alt) 75%, var(--surface));
       border-bottom: 1px solid var(--border);
+      border-radius: calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0 0;
     }
 
     .fmt-group {
@@ -648,6 +650,147 @@
       color: var(--bookmark);
       text-decoration-color: var(--bookmark);
     }
+
+    /* Color & Highlight Toolbar Popovers */
+    .fmt-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .fmt-btn-color {
+      gap: 3px;
+      padding: 0 6px;
+    }
+
+    .fmt-glyph-underline {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .fmt-indicator-bar {
+      display: block;
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      margin-top: 1px;
+    }
+
+    .fmt-indicator-text {
+      background: #9e2420;
+    }
+
+    html[data-theme="dark"] .fmt-indicator-text {
+      background: #f28b82;
+    }
+
+    .fmt-indicator-hl {
+      background: #e6c64c;
+    }
+
+    .fmt-caret {
+      width: 11px !important;
+      height: 11px !important;
+      opacity: 0.7;
+    }
+
+    .fmt-popover {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      z-index: 60;
+      min-width: 168px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fmt-popover-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 2px 6px 4px;
+    }
+
+    .swatch-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .swatch-option:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid rgba(44, 36, 29, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    /* Rendered Text Colors (Light Mode) */
+    .rich-notes .note-color-crimson { color: #9e2420; }
+    .rich-notes .note-color-blue { color: #1f4e8c; }
+    .rich-notes .note-color-green { color: #23613c; }
+    .rich-notes .note-color-amber { color: #94580c; }
+    .rich-notes .note-color-plum { color: #68327d; }
+
+    /* Rendered Text Colors (Dark Mode) */
+    html[data-theme="dark"] .rich-notes .note-color-crimson { color: #f28b82; }
+    html[data-theme="dark"] .rich-notes .note-color-blue { color: #8ab4f8; }
+    html[data-theme="dark"] .rich-notes .note-color-green { color: #81c995; }
+    html[data-theme="dark"] .rich-notes .note-color-amber { color: #f5c16c; }
+    html[data-theme="dark"] .rich-notes .note-color-plum { color: #d7aefb; }
+
+    /* Rendered Highlights (Light Mode) */
+    .rich-notes mark.note-hl {
+      padding: 0.06em 0.24em;
+      border-radius: 4px;
+      color: inherit;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .rich-notes mark.note-hl-yellow { background: #f9e79f; color: #2c241d; }
+    .rich-notes mark.note-hl-green { background: #cde8d5; color: #1f3b28; }
+    .rich-notes mark.note-hl-blue { background: #d1e3f6; color: #1d3550; }
+    .rich-notes mark.note-hl-pink { background: #f6d5dc; color: #4f202c; }
+    .rich-notes mark.note-hl-orange { background: #f9dcb8; color: #4d2f0e; }
+
+    /* Rendered Highlights (Dark Mode) */
+    html[data-theme="dark"] .rich-notes mark.note-hl-yellow { background: #594a17; color: #f8ecc2; }
+    html[data-theme="dark"] .rich-notes mark.note-hl-green { background: #1e442c; color: #d6f0de; }
+    html[data-theme="dark"] .rich-notes mark.note-hl-blue { background: #1e3a59; color: #d4e6fa; }
+    html[data-theme="dark"] .rich-notes mark.note-hl-pink { background: #542432; color: #fadbe3; }
+    html[data-theme="dark"] .rich-notes mark.note-hl-orange { background: #593616; color: #fce2c2; }
 
     .field-error {
       font-size: 0.76rem;
@@ -1406,6 +1549,21 @@
         color: #4f3522 !important;
         text-decoration: underline !important;
       }
+      .rich-notes .note-color,
+      .rich-notes mark.note-hl {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .rich-notes .note-color-crimson { color: #9e2420 !important; }
+      .rich-notes .note-color-blue { color: #1f4e8c !important; }
+      .rich-notes .note-color-green { color: #23613c !important; }
+      .rich-notes .note-color-amber { color: #94580c !important; }
+      .rich-notes .note-color-plum { color: #68327d !important; }
+      .rich-notes mark.note-hl-yellow { background: #f9e79f !important; color: #2c241d !important; }
+      .rich-notes mark.note-hl-green { background: #cde8d5 !important; color: #1f3b28 !important; }
+      .rich-notes mark.note-hl-blue { background: #d1e3f6 !important; color: #1d3550 !important; }
+      .rich-notes mark.note-hl-pink { background: #f6d5dc !important; color: #4f202c !important; }
+      .rich-notes mark.note-hl-orange { background: #f9dcb8 !important; color: #4d2f0e !important; }
     }
   </style>
 </head>
@@ -1619,6 +1777,39 @@
                     <button type="button" class="fmt-btn" data-fmt="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
                     <button type="button" class="fmt-btn" data-fmt="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
                     <button type="button" class="fmt-btn" data-fmt="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+                    <div class="fmt-dropdown" id="text-color-dropdown">
+                      <button type="button" class="fmt-btn fmt-btn-color" id="text-color-toggle" title="Text color" aria-haspopup="true" aria-expanded="false" aria-label="Text color">
+                        <span class="fmt-glyph-underline">A<span class="fmt-indicator-bar fmt-indicator-text"></span></span>
+                        <svg class="fmt-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="fmt-popover" id="text-color-popover" role="menu" aria-label="Text color options" hidden>
+                        <div class="fmt-popover-title">Text Color</div>
+                        <button type="button" class="swatch-option" data-color="default" role="menuitem"><span class="swatch-dot" style="background:var(--surface);color:var(--ink)">A</span>Default</button>
+                        <button type="button" class="swatch-option" data-color="crimson" role="menuitem"><span class="swatch-dot" style="background:#9e2420"></span>Crimson</button>
+                        <button type="button" class="swatch-option" data-color="blue" role="menuitem"><span class="swatch-dot" style="background:#1f4e8c"></span>Royal Blue</button>
+                        <button type="button" class="swatch-option" data-color="green" role="menuitem"><span class="swatch-dot" style="background:#23613c"></span>Forest Green</button>
+                        <button type="button" class="swatch-option" data-color="amber" role="menuitem"><span class="swatch-dot" style="background:#94580c"></span>Amber</button>
+                        <button type="button" class="swatch-option" data-color="plum" role="menuitem"><span class="swatch-dot" style="background:#68327d"></span>Plum</button>
+                      </div>
+                    </div>
+                    <div class="fmt-dropdown" id="highlight-dropdown">
+                      <button type="button" class="fmt-btn fmt-btn-color" id="highlight-toggle" title="Highlight color" aria-haspopup="true" aria-expanded="false" aria-label="Highlight color">
+                        <span class="fmt-glyph-underline">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+                          <span class="fmt-indicator-bar fmt-indicator-hl"></span>
+                        </span>
+                        <svg class="fmt-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="fmt-popover" id="highlight-popover" role="menu" aria-label="Highlight color options" hidden>
+                        <div class="fmt-popover-title">Highlight</div>
+                        <button type="button" class="swatch-option" data-hl="none" role="menuitem"><span class="swatch-dot" style="background:var(--surface);color:var(--muted)">✕</span>None</button>
+                        <button type="button" class="swatch-option" data-hl="yellow" role="menuitem"><span class="swatch-dot" style="background:#f9e79f"></span>Yellow</button>
+                        <button type="button" class="swatch-option" data-hl="green" role="menuitem"><span class="swatch-dot" style="background:#cde8d5"></span>Green</button>
+                        <button type="button" class="swatch-option" data-hl="blue" role="menuitem"><span class="swatch-dot" style="background:#d1e3f6"></span>Blue</button>
+                        <button type="button" class="swatch-option" data-hl="pink" role="menuitem"><span class="swatch-dot" style="background:#f6d5dc"></span>Pink</button>
+                        <button type="button" class="swatch-option" data-hl="orange" role="menuitem"><span class="swatch-dot" style="background:#f9dcb8"></span>Orange</button>
+                      </div>
+                    </div>
                     <span class="fmt-sep" aria-hidden="true"></span>
                     <button type="button" class="fmt-btn" data-fmt="heading" title="Subheading" aria-label="Subheading">H</button>
                     <button type="button" class="fmt-btn" data-fmt="bullet" title="Bullet list" aria-label="Bullet list">
@@ -1865,11 +2056,32 @@
           .replace(/'/g, '&#39;');
       }
 
+      const ALLOWED_TEXT_COLORS = new Set(['crimson', 'blue', 'green', 'amber', 'plum']);
+      const ALLOWED_HIGHLIGHTS = new Set(['yellow', 'green', 'blue', 'pink', 'orange']);
+
       function applyTextStyles(str) {
-        return str
+        let out = str
           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
           .replace(/__(.+?)__/g, '<u>$1</u>')
           .replace(/(^|[^*])\*([^\s*](?:.*?[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
+
+        // Resolve bounded nested allowlisted [color=...] and [hl=...] spans safely
+        for (let pass = 0; pass < 3; pass++) {
+          const next = out
+            .replace(/\[color=([a-z]+)\]((?:(?!\[color=).)*?)\[\/color\]/gi, function (m, name, inner) {
+              const key = String(name).toLowerCase();
+              if (!ALLOWED_TEXT_COLORS.has(key)) return m;
+              return '<span class="note-color note-color-' + key + '">' + inner + '</span>';
+            })
+            .replace(/\[hl=([a-z]+)\]((?:(?!\[hl=).)*?)\[\/hl\]/gi, function (m, name, inner) {
+              const key = String(name).toLowerCase();
+              if (!ALLOWED_HIGHLIGHTS.has(key)) return m;
+              return '<mark class="note-hl note-hl-' + key + '">' + inner + '</mark>';
+            });
+          if (next === out) break;
+          out = next;
+        }
+        return out;
       }
 
       function normalizeSafeHref(escapedUrl) {
@@ -2094,6 +2306,45 @@
         }
       }
 
+      function closeFormatPopovers() {
+        const cp = document.getElementById('text-color-popover');
+        const hp = document.getElementById('highlight-popover');
+        const ct = document.getElementById('text-color-toggle');
+        const ht = document.getElementById('highlight-toggle');
+        if (cp) cp.hidden = true;
+        if (hp) hp.hidden = true;
+        if (ct) ct.setAttribute('aria-expanded', 'false');
+        if (ht) ht.setAttribute('aria-expanded', 'false');
+      }
+
+      function applyTaggedWrap(tagName, value, isClear, placeholder) {
+        if (isPreviewMode) setNotesPreview(false);
+        const ta = document.getElementById('entry-notes');
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const val = ta.value;
+        const selected = val.slice(start, end);
+        const stripRe = new RegExp('^\\[' + tagName + '=[a-z]+\\]([\\s\\S]*?)\\[\\/' + tagName + '\\]$', 'i');
+
+        if (isClear) {
+          const cleanRe = new RegExp('\\[' + tagName + '=[a-z]+\\]|\\[\\/' + tagName + '\\]', 'gi');
+          const stripped = selected.replace(cleanRe, '');
+          ta.value = val.slice(0, start) + stripped + val.slice(end);
+          ta.focus();
+          ta.setSelectionRange(start, start + stripped.length);
+          closeFormatPopovers();
+          return;
+        }
+
+        const inner = selected ? selected.replace(stripRe, '$1') : placeholder;
+        const openTag = '[' + tagName + '=' + value + ']';
+        const closeTag = '[/' + tagName + ']';
+        ta.value = val.slice(0, start) + openTag + inner + closeTag + val.slice(end);
+        ta.focus();
+        ta.setSelectionRange(start + openTag.length, start + openTag.length + inner.length);
+        closeFormatPopovers();
+      }
+
       function applyNoteFormat(fmt) {
         if (isPreviewMode) setNotesPreview(false);
         const ta = document.getElementById('entry-notes');
@@ -2248,6 +2499,7 @@
         document.getElementById('entry-date').value = getTodayISO();
         document.getElementById('entry-scripture').value = '';
         document.getElementById('entry-notes').value = '';
+        closeFormatPopovers();
         setNotesPreview(false);
         document.getElementById('form-heading').textContent = 'New Study';
         document.getElementById('header-save-btn').textContent = 'Save Study';
@@ -2653,7 +2905,56 @@
           });
         });
 
+        document.getElementById('text-color-toggle').addEventListener('click', function (e) {
+          e.stopPropagation();
+          const pop = document.getElementById('text-color-popover');
+          const willOpen = pop.hidden;
+          closeFormatPopovers();
+          pop.hidden = !willOpen;
+          this.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        document.getElementById('highlight-toggle').addEventListener('click', function (e) {
+          e.stopPropagation();
+          const pop = document.getElementById('highlight-popover');
+          const willOpen = pop.hidden;
+          closeFormatPopovers();
+          pop.hidden = !willOpen;
+          this.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        document.querySelectorAll('.swatch-option[data-color]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const color = btn.getAttribute('data-color');
+            if (color === 'default') {
+              applyTaggedWrap('color', '', true, '');
+            } else if (ALLOWED_TEXT_COLORS.has(color)) {
+              applyTaggedWrap('color', color, false, 'colored text');
+            }
+          });
+        });
+
+        document.querySelectorAll('.swatch-option[data-hl]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const hl = btn.getAttribute('data-hl');
+            if (hl === 'none') {
+              applyTaggedWrap('hl', '', true, '');
+            } else if (ALLOWED_HIGHLIGHTS.has(hl)) {
+              applyTaggedWrap('hl', hl, false, 'highlighted text');
+            }
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.fmt-dropdown')) {
+            closeFormatPopovers();
+          }
+        });
+
         document.getElementById('notes-preview-toggle').addEventListener('click', function () {
+          closeFormatPopovers();
           setNotesPreview(!isPreviewMode);
         });
 
@@ -2871,6 +3172,12 @@
               searchInput.select();
             }, 40);
           } else if (e.key === 'Escape') {
+            const cp = document.getElementById('text-color-popover');
+            const hp = document.getElementById('highlight-popover');
+            if ((cp && !cp.hidden) || (hp && !hp.hidden)) {
+              closeFormatPopovers();
+              return;
+            }
             document.querySelectorAll('.modal-backdrop.is-open').forEach(function (m) {
               closeModal(m.id);
             });
