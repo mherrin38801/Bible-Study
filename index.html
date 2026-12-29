@@ -985,6 +985,117 @@
       color: var(--accent);
     }
 
+    .topic-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .star-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .star-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: #c78b1f;
+    }
+
+    .star-btn:active {
+      transform: scale(0.92);
+    }
+
+    .star-btn.is-starred {
+      color: #c78b1f;
+    }
+
+    html[data-theme="dark"] .star-btn:hover,
+    html[data-theme="dark"] .star-btn.is-starred {
+      color: #f2c14e;
+    }
+
+    .star-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .star-btn.is-starred svg {
+      fill: currentColor;
+    }
+
+    .results-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-starred-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-starred-filter:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .btn-starred-filter svg {
+      width: 14px;
+      height: 14px;
+      color: #c78b1f;
+    }
+
+    html[data-theme="dark"] .btn-starred-filter svg {
+      color: #f2c14e;
+    }
+
+    .btn-starred-filter.is-active {
+      background: #fdf3d8;
+      border-color: #d9a738;
+      color: #7c520a;
+    }
+
+    .btn-starred-filter.is-active svg {
+      fill: currentColor;
+      color: #c78b1f;
+    }
+
+    html[data-theme="dark"] .btn-starred-filter.is-active {
+      background: #3d3115;
+      border-color: #b58927;
+      color: #f7d989;
+    }
+
+    html[data-theme="dark"] .btn-starred-filter.is-active svg {
+      color: #f2c14e;
+    }
+
     /* Full-Screen Study Detail & Editor Views */
     #detail-modal,
     #editor-modal {
@@ -1764,7 +1875,13 @@
     </section>
 
     <div class="utility-bar">
-        <div class="results-meta" id="results-meta">Showing 0 of 0 entries</div>
+        <div class="results-left">
+          <div class="results-meta" id="results-meta">Showing 0 of 0 entries</div>
+          <button type="button" class="btn-starred-filter" id="starred-filter-btn" aria-pressed="false" title="Show starred studies only">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="starred-filter-label">Starred (0)</span>
+          </button>
+        </div>
         <div class="utility-actions">
           <button type="button" class="btn btn-sm" id="export-json-btn">Export JSON</button>
           <button type="button" class="btn btn-sm" id="import-json-btn">Import JSON</button>
@@ -1794,6 +1911,9 @@
           <span>Back</span>
         </button>
         <div class="detail-header-actions">
+          <button type="button" class="star-btn" id="detail-star-btn" title="Star or unstar study" aria-label="Star study" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
           <button type="button" class="btn btn-sm btn-danger" id="detail-delete-btn">Delete</button>
           <button type="button" class="btn btn-sm btn-primary" id="detail-edit-btn">Edit Study</button>
         </div>
@@ -1822,6 +1942,9 @@
         </button>
         <span class="fullscreen-header-title" id="form-heading">New Study</span>
         <div class="detail-header-actions">
+          <button type="button" class="star-btn" id="editor-star-btn" title="Star or unstar study" aria-label="Star study" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
           <button type="button" class="btn btn-primary btn-sm" id="header-save-btn">Save Study</button>
         </div>
       </div>
@@ -2055,6 +2178,7 @@
             date: offsetDateISO(1),
             scripture: 'Psalm 23:1–6; John 10:11–15',
             notes: 'Noticed the shift from talking about God ("He makes me lie down") in verses 1–3 to speaking directly to God ("You are with me") in verses 4–5.\n\nCross-reference: Ezekiel 34:11–16 and John 10 show how the shepherd metaphor carries straight into Jesus’ teaching.\n\nReflection: Rest is described as something provided, not earned.',
+            starred: false,
             isSample: true,
             createdAt: nowIso,
             updatedAt: nowIso
@@ -2065,6 +2189,7 @@
             date: offsetDateISO(5),
             scripture: 'Romans 8:1–4, 31–39',
             notes: 'Chapter 8 opens with "no condemnation" and closes with "no separation."\n\nKey phrases:\n- Walk according to the Spirit\n- All things work together for good\n- More than conquerors through Him who loved us\n\nQuestion to revisit: How does verse 26 (the Spirit interceding) reshape how I approach quiet prayer?',
+            starred: false,
             isSample: true,
             createdAt: nowIso,
             updatedAt: nowIso
@@ -2078,6 +2203,8 @@
       let viewingEntryId = null;
       let returnToDetailId = null;
       let pendingLinkContext = null;
+      let filterStarredOnly = false;
+      let editorStarred = false;
 
       // Safe localStorage wrappers
       function safeGetItem(key) {
@@ -2146,6 +2273,7 @@
           date: date,
           scripture: scripture || '—',
           notes: String(obj.notes || ''),
+          starred: Boolean(obj.starred),
           isSample: Boolean(obj.isSample),
           createdAt: obj.createdAt || new Date().toISOString(),
           updatedAt: obj.updatedAt || new Date().toISOString()
@@ -2785,6 +2913,7 @@
 
       function updateActiveFilterBadge() {
         let count = 0;
+        if (filterStarredOnly) count++;
         if (document.getElementById('search-input').value.trim()) count++;
         if (document.getElementById('filter-topic').value) count++;
         if (document.getElementById('filter-from').value) count++;
@@ -2812,6 +2941,8 @@
 
       function resetForm() {
         document.getElementById('entry-id').value = '';
+        editorStarred = false;
+        syncStarButton(document.getElementById('editor-star-btn'), false);
         document.getElementById('entry-topic').value = '';
         document.getElementById('entry-date').value = getTodayISO();
         document.getElementById('entry-scripture').value = '';
@@ -2839,6 +2970,8 @@
         if (!entry) return;
         returnToDetailId = fromDetail ? id : null;
         document.getElementById('entry-id').value = entry.id;
+        editorStarred = Boolean(entry.starred);
+        syncStarButton(document.getElementById('editor-star-btn'), editorStarred);
         document.getElementById('entry-topic').value = entry.topic;
         document.getElementById('entry-date').value = entry.date;
         document.getElementById('entry-scripture').value = entry.scripture;
@@ -2873,6 +3006,7 @@
         const sortOrder = document.getElementById('sort-order').value;
 
         const filtered = entries.filter(function (entry) {
+          if (filterStarredOnly && !entry.starred) return false;
           if (topicFilter && entry.topic.toLowerCase() !== topicFilter) return false;
           if (fromDate && entry.date < fromDate) return false;
           if (toDate && entry.date > toDate) return false;
@@ -2894,6 +3028,13 @@
 
       function updateStatsAndTopicOptions() {
         document.getElementById('stat-total').textContent = String(entries.length);
+        const starredCount = entries.filter(function (e) { return e.starred; }).length;
+        const sfBtn = document.getElementById('starred-filter-btn');
+        if (sfBtn) {
+          sfBtn.classList.toggle('is-active', filterStarredOnly);
+          sfBtn.setAttribute('aria-pressed', String(filterStarredOnly));
+          document.getElementById('starred-filter-label').textContent = 'Starred (' + starredCount + ')';
+        }
 
         const topicMap = new Map();
         let mostRecent = '';
@@ -2973,6 +3114,7 @@
 
         if (filtered.length === 0) {
           const hasFilters = Boolean(
+            filterStarredOnly ||
             document.getElementById('search-input').value.trim() ||
             document.getElementById('filter-topic').value ||
             document.getElementById('filter-from').value ||
@@ -2994,6 +3136,14 @@
                 showToast('Loaded 2 sample entries.', 'success');
               });
             }
+          } else if (filterStarredOnly && !entries.some(function (e) { return e.starred; })) {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<h3>No starred studies yet</h3>' +
+              '<p>Tap the star icon on any study to keep your favorites right here.</p>' +
+              '<button type="button" class="btn btn-sm" id="empty-reset-filters-btn">Show All Studies</button>' +
+              '</div>';
+            document.getElementById('empty-reset-filters-btn').addEventListener('click', clearFilters);
           } else if (hasFilters) {
             listEl.innerHTML =
               '<div class="empty-state">' +
@@ -3011,16 +3161,22 @@
           if (entry.isSample) classes.push('is-sample');
           if (entry.id === editingId) classes.push('is-editing');
 
+          const starClass = entry.starred ? 'star-btn is-starred' : 'star-btn';
+          const starLabel = entry.starred ? 'Unstar ' + entry.topic : 'Star ' + entry.topic;
           return (
-            '<button type="button" class="' + classes.join(' ') + '" data-action="view" data-id="' + escapeHtml(entry.id) + '">' +
-              '<span class="topic-row-title">' + escapeHtml(entry.topic) + '</span>' +
+            '<div class="' + classes.join(' ') + '" role="button" tabindex="0" data-action="view" data-id="' + escapeHtml(entry.id) + '">' +
+              '<div class="topic-row-left">' +
+                '<button type="button" class="' + starClass + '" data-action="star" data-id="' + escapeHtml(entry.id) + '" aria-pressed="' + String(Boolean(entry.starred)) + '" aria-label="' + escapeHtml(starLabel) + '" title="' + (entry.starred ? 'Remove star' : 'Star study') + '">' + STAR_SVG + '</button>' +
+                '<span class="topic-row-title">' + escapeHtml(entry.topic) + '</span>' +
+              '</div>' +
               '<svg class="topic-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
-            '</button>'
+            '</div>'
           );
         }).join('');
       }
 
       function clearFilters() {
+        filterStarredOnly = false;
         document.getElementById('search-input').value = '';
         document.getElementById('filter-topic').value = '';
         document.getElementById('filter-from').value = '';
@@ -3057,6 +3213,29 @@
         syncBodyScrollLock();
       }
 
+      const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+      function syncStarButton(btn, isStarred) {
+        if (!btn) return;
+        btn.classList.toggle('is-starred', Boolean(isStarred));
+        btn.setAttribute('aria-pressed', String(Boolean(isStarred)));
+        btn.setAttribute('aria-label', isStarred ? 'Unstar study' : 'Star study');
+        btn.setAttribute('title', isStarred ? 'Remove star' : 'Star study');
+      }
+
+      function toggleEntryStar(id) {
+        const entry = entries.find(function (e) { return e.id === id; });
+        if (!entry) return;
+        entry.starred = !entry.starred;
+        entry.updatedAt = new Date().toISOString();
+        saveEntries(true);
+        if (viewingEntryId === id) {
+          syncStarButton(document.getElementById('detail-star-btn'), entry.starred);
+        }
+        render();
+        showToast(entry.starred ? 'Added to Starred.' : 'Removed from Starred.');
+      }
+
       function openDetailModal(id) {
         const entry = entries.find(function (e) { return e.id === id; });
         if (!entry) return;
@@ -3065,6 +3244,7 @@
         document.getElementById('detail-date').textContent = formatDisplayDate(entry.date);
         document.getElementById('detail-scripture').textContent = entry.scripture;
         document.getElementById('detail-sample-badge').hidden = !entry.isSample;
+        syncStarButton(document.getElementById('detail-star-btn'), entry.starred);
         const notesEl = document.getElementById('detail-notes');
         if (entry.notes.trim()) {
           notesEl.innerHTML = renderFormattedNotes(entry.notes);
@@ -3123,10 +3303,10 @@
       }
 
       function exportCSV() {
-        const rows = [['Date', 'Topic', 'Scripture', 'Notes', 'Sample']];
+        const rows = [['Date', 'Topic', 'Scripture', 'Notes', 'Starred', 'Sample']];
         const sorted = entries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
         sorted.forEach(function (e) {
-          rows.push([e.date, e.topic, e.scripture, e.notes, e.isSample ? 'Yes' : 'No']);
+          rows.push([e.date, e.topic, e.scripture, e.notes, e.starred ? 'Yes' : 'No', e.isSample ? 'Yes' : 'No']);
         });
         const csv = '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
         triggerDownload(
@@ -3358,6 +3538,7 @@
                 date: date,
                 scripture: scripture,
                 notes: notes,
+                starred: editorStarred,
                 isSample: false,
                 createdAt: entries[idx].createdAt,
                 updatedAt: nowIso
@@ -3382,6 +3563,7 @@
             date: date,
             scripture: scripture,
             notes: notes,
+            starred: editorStarred,
             isSample: false,
             createdAt: nowIso,
             updatedAt: nowIso
@@ -3393,11 +3575,43 @@
           showToast('Study entry saved.', 'success');
         });
 
-        // Delegate click on compact topic list rows
+        // Delegate click & keyboard on compact topic list rows (star toggle + open reading view)
         document.getElementById('entries-list').addEventListener('click', function (e) {
-          const btn = e.target.closest('button[data-action="view"]');
-          if (!btn) return;
-          openDetailModal(btn.getAttribute('data-id'));
+          const starBtn = e.target.closest('button[data-action="star"]');
+          if (starBtn) {
+            e.stopPropagation();
+            toggleEntryStar(starBtn.getAttribute('data-id'));
+            return;
+          }
+          const row = e.target.closest('[data-action="view"]');
+          if (!row) return;
+          openDetailModal(row.getAttribute('data-id'));
+        });
+
+        document.getElementById('entries-list').addEventListener('keydown', function (e) {
+          if (e.target.closest('button[data-action="star"]')) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            const row = e.target.closest('[data-action="view"]');
+            if (row) {
+              e.preventDefault();
+              openDetailModal(row.getAttribute('data-id'));
+            }
+          }
+        });
+
+        document.getElementById('starred-filter-btn').addEventListener('click', function () {
+          filterStarredOnly = !filterStarredOnly;
+          render();
+        });
+
+        document.getElementById('detail-star-btn').addEventListener('click', function () {
+          if (!viewingEntryId) return;
+          toggleEntryStar(viewingEntryId);
+        });
+
+        document.getElementById('editor-star-btn').addEventListener('click', function () {
+          editorStarred = !editorStarred;
+          syncStarButton(this, editorStarred);
         });
 
         // Detail modal Edit & Delete actions
